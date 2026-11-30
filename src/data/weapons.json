@@ -1,0 +1,290 @@
+[
+  {
+    "id": "aim-120d",
+    "name": "AIM-120D AMRAAM",
+    "manufacturer": "RTX (Raytheon)",
+    "originCountry": "USA",
+    "type": "aam",
+    "guidance": "Inertial + two-way datalink, active radar terminal",
+    "rangeKm": 160,
+    "speedMach": 4,
+    "weightKg": 161,
+    "warheadKg": 18,
+    "lengthM": 3.66,
+    "inServiceYear": 2015,
+    "inService": true,
+    "media": {
+      "heroImage": "images/aim-120d.webp",
+      "silhouetteSide": "silhouettes/aim-120d-side.svg"
+    },
+    "summary": {
+      "en": "Latest AMRAAM variant with extended range, GPS-aided navigation and a two-way datalink.",
+      "uk": "Найновіша версія AMRAAM зі збільшеною дальністю, навігацією з GPS і двостороннім каналом даних.",
+      "pl": "Najnowsza wersja AMRAAM o zwiększonym zasięgu, z nawigacją wspomaganą GPS i dwukierunkowym łączem danych."
+    }
+  },
+  {
+    "id": "aim-9x",
+    "name": "AIM-9X Sidewinder",
+    "manufacturer": "RTX (Raytheon)",
+    "originCountry": "USA",
+    "type": "aam",
+    "guidance": "Imaging infrared, high off-boresight",
+    "rangeKm": 35,
+    "speedMach": 2.7,
+    "weightKg": 85,
+    "warheadKg": 9.4,
+    "lengthM": 3.02,
+    "inServiceYear": 2003,
+    "inService": true,
+    "media": {
+      "heroImage": "images/aim-9x.webp",
+      "silhouetteSide": "silhouettes/aim-9x-side.svg"
+    },
+    "summary": {
+      "en": "Short-range dogfight missile with thrust-vector control and helmet-cued off-boresight launch.",
+      "uk": "Ракета ближнього бою з керуванням вектором тяги та пуском за цілевказанням нашоломної системи під великими кутами.",
+      "pl": "Pocisk krótkiego zasięgu z wektorowaniem ciągu i odpalaniem poza osią według celownika nahełmowego."
+    }
+  },
+  {
+    "id": "meteor",
+    "name": "Meteor",
+    "manufacturer": "MBDA",
+    "originCountry": "European (multinational)",
+    "type": "aam",
+    "guidance": "Inertial + datalink, active radar terminal; ramjet",
+    "rangeKm": 200,
+    "speedMach": 4,
+    "weightKg": 190,
+    "lengthM": 3.65,
+    "inServiceYear": 2016,
+    "inService": true,
+    "media": {
+      "heroImage": "images/meteor.webp",
+      "silhouetteSide": "silhouettes/meteor-side.svg"
+    },
+    "summary": {
+      "en": "Ramjet-powered beyond-visual-range missile that keeps thrust to the end, giving a very large no-escape zone.",
+      "uk": "Ракета великої дальності з прямоточним двигуном, що працює до кінця польоту й дає дуже велику зону неминучого ураження.",
+      "pl": "Pocisk BVR z silnikiem strumieniowym utrzymującym ciąg do końca lotu, co daje bardzo dużą strefę bez ucieczki."
+    }
+  },
+  {
+    "id": "iris-t",
+    "name": "IRIS-T",
+    "manufacturer": "Diehl Defence",
+    "originCountry": "Germany",
+    "type": "aam",
+    "guidance": "Imaging infrared, thrust-vector control",
+    "rangeKm": 25,
+    "speedMach": 3,
+    "weightKg": 87.4,
+    "warheadKg": 11.4,
+    "lengthM": 2.94,
+    "inServiceYear": 2005,
+    "inService": true,
+    "media": {
+      "heroImage": "images/iris-t.webp",
+      "silhouetteSide": "silhouettes/iris-t-side.svg"
+    },
+    "summary": {
+      "en": "Highly agile short-range missile that can also engage targets behind the launching aircraft.",
+      "uk": "Надзвичайно маневрена ракета малої дальності, здатна вражати цілі навіть позаду літака-носія.",
+      "pl": "Bardzo zwrotny pocisk krótkiego zasięgu zdolny razić cele nawet za samolotem-nosicielem."
+    }
+  },
+  {
+    "id": "r-77-1",
+    "name": "R-77-1",
+    "natoCode": "AA-12B Adder",
+    "manufacturer": "Vympel",
+    "originCountry": "Russia",
+    "type": "aam",
+    "guidance": "Inertial + datalink, active radar terminal",
+    "rangeKm": 110,
+    "speedMach": 4,
+    "weightKg": 190,
+    "warheadKg": 22,
+    "lengthM": 3.71,
+    "inServiceYear": 2015,
+    "inService": true,
+    "media": {
+      "heroImage": "images/r-77-1.webp",
+      "silhouetteSide": "silhouettes/r-77-1-side.svg"
+    },
+    "summary": {
+      "en": "Medium-range active radar missile with distinctive lattice tail fins.",
+      "uk": "Ракета середньої дальності з активною радіолокаційною ГСН і характерними решітчастими стабілізаторами.",
+      "pl": "Pocisk średniego zasięgu z aktywnym naprowadzaniem radarowym i charakterystycznymi kratowymi sterami."
+    }
+  },
+  {
+    "id": "r-37m",
+    "name": "R-37M",
+    "natoCode": "AA-13 Axehead",
+    "manufacturer": "Vympel",
+    "originCountry": "Russia",
+    "type": "aam",
+    "guidance": "Inertial + datalink, active radar terminal",
+    "rangeKm": 300,
+    "speedMach": 6,
+    "weightKg": 510,
+    "warheadKg": 60,
+    "lengthM": 4.2,
+    "inServiceYear": 2014,
+    "inService": true,
+    "media": {
+      "heroImage": "images/r-37m.webp",
+      "silhouetteSide": "silhouettes/r-37m-side.svg"
+    },
+    "summary": {
+      "en": "Very long-range missile intended against high-value targets such as tankers and AEW aircraft.",
+      "uk": "Ракета надвеликої дальності для ураження цінних цілей, як-от заправники та літаки ДРЛВ.",
+      "pl": "Pocisk bardzo dalekiego zasięgu przeznaczony do zwalczania celów o wysokiej wartości, np. tankowców i samolotów AEW."
+    }
+  },
+  {
+    "id": "r-73",
+    "name": "R-73",
+    "natoCode": "AA-11 Archer",
+    "manufacturer": "Vympel",
+    "originCountry": "USSR / Russia",
+    "type": "aam",
+    "guidance": "Infrared, helmet-cued",
+    "rangeKm": 30,
+    "speedMach": 2.5,
+    "weightKg": 105,
+    "warheadKg": 7.4,
+    "lengthM": 2.9,
+    "inServiceYear": 1984,
+    "inService": true,
+    "media": {
+      "heroImage": "images/r-73.webp",
+      "silhouetteSide": "silhouettes/r-73-side.svg"
+    },
+    "summary": {
+      "en": "Agile infrared short-range missile that pioneered helmet-cued high off-boresight launches.",
+      "uk": "Маневрена ракета малої дальності з ІЧ-наведенням, яка першою впровадила пуск під великими кутами за нашоломним цілевказанням.",
+      "pl": "Zwrotny pocisk krótkiego zasięgu na podczerwień, prekursor odpalania poza osią według celownika nahełmowego."
+    }
+  },
+  {
+    "id": "storm-shadow",
+    "name": "Storm Shadow / SCALP-EG",
+    "manufacturer": "MBDA",
+    "originCountry": "UK / France",
+    "type": "cruise",
+    "guidance": "INS/GPS + terrain-referenced navigation, IIR terminal",
+    "rangeKm": 250,
+    "speedMach": 0.8,
+    "weightKg": 1300,
+    "warheadKg": 450,
+    "lengthM": 5.1,
+    "inServiceYear": 2003,
+    "inService": true,
+    "media": {
+      "heroImage": "images/storm-shadow.webp",
+      "silhouetteSide": "silhouettes/storm-shadow-side.svg"
+    },
+    "summary": {
+      "en": "Low-observable air-launched cruise missile for hardened, high-value targets. Range shown is the published export figure.",
+      "uk": "Малопомітна крилата ракета повітряного базування для захищених цінних цілей. Дальність — опублікований експортний показник.",
+      "pl": "Trudnowykrywalny pocisk manewrujący odpalany z powietrza na umocnione cele. Zasięg to opublikowana wartość eksportowa."
+    }
+  },
+  {
+    "id": "jassm",
+    "name": "AGM-158 JASSM",
+    "manufacturer": "Lockheed Martin",
+    "originCountry": "USA",
+    "type": "cruise",
+    "guidance": "INS/GPS, IIR terminal",
+    "rangeKm": 370,
+    "speedMach": 0.8,
+    "weightKg": 1020,
+    "warheadKg": 450,
+    "lengthM": 4.27,
+    "inServiceYear": 2009,
+    "inService": true,
+    "media": {
+      "heroImage": "images/jassm.webp",
+      "silhouetteSide": "silhouettes/jassm-side.svg"
+    },
+    "summary": {
+      "en": "Stealthy standoff cruise missile; the extended-range JASSM-ER variant flies over 900 km.",
+      "uk": "Малопомітна крилата ракета для ударів поза зоною ППО; версія JASSM-ER летить понад 900 км.",
+      "pl": "Trudnowykrywalny pocisk manewrujący do ataków spoza zasięgu obrony; wersja JASSM-ER leci ponad 900 km."
+    }
+  },
+  {
+    "id": "agm-88",
+    "name": "AGM-88 HARM",
+    "manufacturer": "RTX (Raytheon)",
+    "originCountry": "USA",
+    "type": "arm",
+    "guidance": "Passive radar homing, INS/GPS (later blocks)",
+    "rangeKm": 150,
+    "speedMach": 2.9,
+    "weightKg": 360,
+    "warheadKg": 66,
+    "lengthM": 4.17,
+    "inServiceYear": 1985,
+    "inService": true,
+    "media": {
+      "heroImage": "images/agm-88.webp",
+      "silhouetteSide": "silhouettes/agm-88-side.svg"
+    },
+    "summary": {
+      "en": "Anti-radiation missile that homes on radar emissions to suppress enemy air defences.",
+      "uk": "Протирадіолокаційна ракета, що наводиться на випромінювання РЛС для придушення ППО противника.",
+      "pl": "Pocisk przeciwradiolokacyjny naprowadzający się na emisję radarów w celu obezwładniania obrony powietrznej."
+    }
+  },
+  {
+    "id": "gbu-39",
+    "name": "GBU-39 SDB",
+    "manufacturer": "Boeing",
+    "originCountry": "USA",
+    "type": "guided_bomb",
+    "guidance": "INS/GPS, pop-out wings",
+    "rangeKm": 110,
+    "weightKg": 129,
+    "warheadKg": 17,
+    "lengthM": 1.8,
+    "inServiceYear": 2006,
+    "inService": true,
+    "media": {
+      "heroImage": "images/gbu-39.webp",
+      "silhouetteSide": "silhouettes/gbu-39-side.svg"
+    },
+    "summary": {
+      "en": "Small Diameter Bomb: a 250 lb glide bomb that lets one aircraft carry many precision weapons.",
+      "uk": "Small Diameter Bomb — 113-кг планувальна бомба, що дозволяє одному літаку нести багато високоточних боєприпасів.",
+      "pl": "Small Diameter Bomb — 113-kilogramowa bomba szybująca pozwalająca jednemu samolotowi przenosić wiele precyzyjnych środków."
+    }
+  },
+  {
+    "id": "jdam",
+    "name": "JDAM (GBU-38 / 31 / 32)",
+    "manufacturer": "Boeing",
+    "originCountry": "USA",
+    "type": "guided_bomb",
+    "guidance": "INS/GPS tail kit",
+    "rangeKm": 28,
+    "weightKg": 253,
+    "warheadKg": 89,
+    "lengthM": 2.35,
+    "inServiceYear": 1997,
+    "inService": true,
+    "media": {
+      "heroImage": "images/jdam.webp",
+      "silhouetteSide": "silhouettes/jdam-side.svg"
+    },
+    "summary": {
+      "en": "Guidance kit that turns unguided bombs into all-weather precision weapons. Figures shown for the 500 lb GBU-38; JDAM-ER wing kits extend range to about 70 km.",
+      "uk": "Комплект, що перетворює некеровані бомби на всепогодні високоточні. Дані для 227-кг GBU-38; крилатий комплект JDAM-ER збільшує дальність до ~70 км.",
+      "pl": "Zestaw zamieniający bomby niekierowane w precyzyjną broń działającą w każdych warunkach. Dane dla 227-kg GBU-38; skrzydła JDAM-ER zwiększają zasięg do ok. 70 km."
+    }
+  }
+]

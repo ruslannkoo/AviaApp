@@ -11,6 +11,7 @@ npm install
 npx expo start          # dev server (Expo Go / dev build)
 npm run typecheck       # tsc --noEmit
 npm run lint            # expo lint
+npm run validate:data   # check src/data/*.json (ids, references, ranges, ratings)
 npx expo install <pkg>  # always use this to add packages (SDK-compatible versions)
 ```
 
@@ -19,6 +20,13 @@ npx expo install <pkg>  # always use this to add packages (SDK-compatible versio
 - `app/` — routes (Expo Router): `(tabs)/` catalog, compare, trainer, settings
 - `src/components/ui/` — HUD primitives (`HudText`, `HudButton`, `HudBadge`, `HudScreen`)
 - `src/components/tactical/` — MFD/HUD widgets (`HudCard`, later `RadarChart`, `DetectionBar`, `LoadoutMap`)
+- `src/data/` — `schema.ts` (types), bundled JSON datasets, `index.ts` (typed accessors), `ratings.ts`, `validate.ts`
 - `src/theme/palette.js` — HUD color tokens shared by Tailwind (`hud-*` classes) and TS (`src/theme/hud.ts`)
 
 The app is dark-only; Tailwind uses `darkMode: 'class'` (required by NativeWind when the color scheme is fixed).
+
+## Data
+
+All figures are approximate values from open sources; RCS and radar detection ranges are public estimates.
+Ratings `speed`, `range`, `payload` and `stealth` are derived from specs (`src/data/ratings.ts`) and checked by
+`npm run validate:data`; `agility` and `avionics` are editorial scores. Run the validator after every data edit.
