@@ -1,5 +1,7 @@
 # AeroForce DB
 
+App id: `com.aeroforcedb.app` (Android package and iOS bundle id — permanent once published).
+
 Offline military aviation encyclopedia & tactical analyzer (Android / Google Play).
 
 Stack: Expo SDK 58 · Expo Router · TypeScript (strict) · NativeWind 4 (Tailwind 3.4) · react-native-svg · Zustand · EAS Build.
@@ -11,16 +13,19 @@ npm install
 npx expo start          # dev server (Expo Go / dev build)
 npm run typecheck       # tsc --noEmit
 npm run lint            # expo lint
+npm test                # unit tests for src/utils (node:test, no extra deps)
 npm run validate:data   # check src/data/*.json (ids, references, ranges, ratings)
 npx expo install <pkg>  # always use this to add packages (SDK-compatible versions)
 ```
 
 ## Layout
 
-- `app/` — routes (Expo Router): `(tabs)/` catalog, compare, trainer, settings
+- `app/` — routes (Expo Router): `(tabs)/` catalog, compare, trainer, settings; `aircraft/[id]`, `weapon/[id]`, `air-defense/[id]`
 - `src/components/ui/` — HUD primitives (`HudText`, `HudButton`, `HudBadge`, `HudScreen`)
-- `src/components/tactical/` — MFD/HUD widgets (`HudCard`, later `RadarChart`, `DetectionBar`, `LoadoutMap`)
+- `src/components/tactical/` — MFD/HUD widgets (`HudCard`, `RadarChart`, `LoadoutMap`)
 - `src/data/` — `schema.ts` (types), bundled JSON datasets, `index.ts` (typed accessors), `ratings.ts`, `validate.ts`
+- `src/store/` — Zustand stores (`useAppStore`: units, content language; persisted)
+- `src/utils/` — units, search, loadout maths (dependency-free, unit-tested)
 - `src/theme/palette.js` — HUD color tokens shared by Tailwind (`hud-*` classes) and TS (`src/theme/hud.ts`)
 
 The app is dark-only; Tailwind uses `darkMode: 'class'` (required by NativeWind when the color scheme is fixed).
