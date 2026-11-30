@@ -1,13 +1,14 @@
-import { Link, Stack, useLocalSearchParams } from 'expo-router';
+import { Link, Stack, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { LoadoutMap, loadoutTypeColor } from '@/components/tactical/LoadoutMap';
 import { RATING_AXIS_SHORT, RadarChart } from '@/components/tactical/RadarChart';
-import { Chips, HudBadge, HudCard, HudScreen, HudText, Segmented, StatRow } from '@/components/ui';
+import { Chips, HudBadge, HudButton, HudCard, HudScreen, HudText, Segmented, StatRow } from '@/components/ui';
 import { getAircraft, getWeapon, RATING_KEYS, weaponsFor, type Aircraft } from '@/data';
 import { categoryLabel, generationLabel, weaponTypeLabel } from '@/data/labels';
 import { useAppStore } from '@/store/useAppStore';
+import { useCompareStore } from '@/store/useCompareStore';
 import { HUD } from '@/theme/hud';
 import { summarizeLoadout } from '@/utils/loadout';
 import {
@@ -28,6 +29,7 @@ export default function AircraftScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const a = getAircraft(id);
   const [tab, setTab] = useState<Tab>('overview');
+  const setCompareA = useCompareStore((s) => s.setA);
 
   if (!a) {
     return (
@@ -57,6 +59,15 @@ export default function AircraftScreen() {
           {!a.inService && <HudBadge label="Retired" tone="amber" />}
         </View>
       </View>
+
+      <HudButton
+        label="Compare in duel builder"
+        variant="ghost"
+        onPress={() => {
+          setCompareA(a.id);
+          router.navigate('/compare');
+        }}
+      />
 
       <Segmented
         options={[

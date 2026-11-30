@@ -35,7 +35,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#05090A"
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true
