@@ -1,9 +1,10 @@
 import * as Sharing from 'expo-sharing';
-import { useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, Pressable, Share, Text, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { AircraftPicker } from '@/components/compare/AircraftPicker';
+import { PaywallModal } from '@/components/monetization/PaywallModal';
 import { ShareCard } from '@/components/compare/ShareCard';
 import { DetectionBar } from '@/components/tactical/DetectionBar';
 import { RadarChart } from '@/components/tactical/RadarChart';
@@ -12,8 +13,10 @@ import { getAircraft, getWeapon, type Aircraft } from '@/data';
 import { categoryLabel } from '@/data/labels';
 import { useAppStore } from '@/store/useAppStore';
 import { useCompareStore } from '@/store/useCompareStore';
+import { selectIsPro, useMonetization } from '@/store/useMonetization';
 import { HUD } from '@/theme/hud';
 import { analyzeDuel, type DuelResult } from '@/utils/physicsCalc';
+import { localDay, pairKey, remaining, rollover } from '@/utils/quota';
 import {
   formatAltitude,
   formatDistance,
@@ -26,12 +29,30 @@ import {
 const COLOR_A = HUD.cyan;
 const COLOR_B = HUD.amber;
 
+/** The default pair is a free demo and never consumes quota. */
+const DEMO_PAIR = pairKey('f-16v', 'mig-29');
+
 export default function CompareScreen() {
   const units = useAppStore((s) => s.units);
   const { a: idA, b: idB, setA, setB, swap } = useCompareStore();
   const [picking, setPicking] = useState<'a' | 'b' | null>(null);
   const [sharing, setSharing] = useState(false);
   const cardRef = useRef<ComponentRef<typeof View>>(null);
+  const isPro = useMonetization(selectIsPro);
+  const quota = useMonetization((s) => s.quota);
+  const requestCompare = useMonetization((s) => s.requestCompare);
+  const rewardCompares = useMonetization((s) => s.rewardCompares);
+  const [paywall, setPaywall] = useState(false);
+  const key = pairKey(idA, idB);
+  const today = useToday();
+  const todayQuota = rollover(quota, today);
+  const allowed = key === DEMO_PAIR || isPro || todayQuota.pairs.includes(key);
+  const left = remaining(todayQuota);
+
+  // A new pair consumes one free comparison as soon as it is shown (if any remain).
+  useEffect(() => {
+    if (!allowed && left > 0) requestCompare(key);
+  }, [allowed, left, key, requestCompare]);
 
   const a = getAircraft(idA);
   const b = getAircraft(idB);
@@ -70,6 +91,14 @@ export default function CompareScreen() {
         <Slot side="B" color={COLOR_B} aircraft={b} onPress={() => setPicking('b')} />
       </View>
 
+      {!isPro && (
+        <HudText variant="caption">
+          {key === DEMO_PAIR ? 'Demo pair · free' : `Free comparisons left today: ${left}`}
+        </HudText>
+      )}
+
+      {allowed ? (
+        <>
       <HudCard title="Performance overlay" meta="1–100">
         <View className="items-center">
           <RadarChart
@@ -149,10 +178,25 @@ export default function CompareScreen() {
 
       <HudCard title="Share card">
         <View className="items-center">
-          <ShareCard ref={cardRef} a={a} b={b} colorA={COLOR_A} colorB={COLOR_B} lines={lines} watermark />
+          <ShareCard ref={cardRef} a={a} b={b} colorA={COLOR_A} colorB={COLOR_B} lines={lines} watermark={!isPro} />
         </View>
         <HudButton label={sharing ? 'Preparing…' : 'Share'} disabled={sharing} onPress={onShare} className="mt-3" />
       </HudCard>
+
+        </>
+      ) : (
+        <HudCard title="Daily limit reached" tone="amber">
+          <HudText>Free accounts can analyse 2 new pairs per day. Pairs you already opened today stay available.</HudText>
+          <HudButton label="Unlock more" className="mt-3" onPress={() => setPaywall(true)} />
+        </HudCard>
+      )}
+
+      <PaywallModal
+        visible={paywall}
+        onClose={() => setPaywall(false)}
+        reason="Unlimited duel comparisons"
+        reward={{ label: '+2 comparisons today', onEarned: rewardCompares }}
+      />
 
       <AircraftPicker
         visible={picking !== null}
@@ -167,6 +211,12 @@ export default function CompareScreen() {
       />
     </HudScreen>
   );
+}
+
+/** Today's local date, refreshed when the screen re-renders after midnight. */
+function useToday() {
+  const [today] = useState(() => localDay(new Date()));
+  return today;
 }
 
 function Slot({

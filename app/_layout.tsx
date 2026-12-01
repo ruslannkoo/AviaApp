@@ -7,6 +7,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
 
+import { DisclaimerModal } from '@/components/DisclaimerModal';
+import { MonetizationBootstrap } from '@/monetization/bootstrap';
 import { HUD, hudNavigationTheme } from '@/theme/hud';
 
 export {
@@ -39,6 +41,8 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={hudNavigationTheme}>
       <StatusBar style="light" />
+      <MonetizationBootstrap />
+      <DisclaimerModal />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: HUD.panel },

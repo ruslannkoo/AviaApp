@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { EntryRow, type EntryRowProps } from '@/components/catalog/EntryRow';
+import { AdBanner } from '@/components/monetization/AdBanner';
 import { Chips, HudText, SearchField, Segmented, type SegmentedOption } from '@/components/ui';
 import { aircraft, airDefense, weapons } from '@/data';
 import { airDefenseTypeLabel, categoryLabel, generationLabel, weaponTypeLabel } from '@/data/labels';
@@ -104,6 +105,7 @@ export default function CatalogScreen() {
   );
 
   return (
+    <View className="flex-1 bg-hud-bg">
     <FlatList
       className="flex-1 bg-hud-bg"
       contentContainerClassName="gap-2 p-4"
@@ -119,5 +121,7 @@ export default function CatalogScreen() {
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
     />
+    <AdBanner />
+    </View>
   );
 }
