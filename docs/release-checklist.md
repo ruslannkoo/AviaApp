@@ -18,7 +18,8 @@ Status legend: ☐ to do · ☑ done in code
     variable for the `production` and `preview` profiles). Without it the paywall shows "not configured".
 
 ## 2. Build
-- ☑ App id `com.aeroforcedb.app`, `versionCode` managed remotely by EAS (`autoIncrement`).
+- ☑ App id `com.aeroforcedb.app`, `versionCode` managed remotely by EAS (`autoIncrement`); EAS project `@bartlfs-team/aeroforce-db`.
+- ☑ Upload keystore generated and stored by EAS (Expo servers) — back it up: `eas credentials`.
 - ☑ Unneeded permissions blocked (microphone, overlay, storage, foreground service).
 - ☐ `npx eas-cli@latest build --profile preview --platform android` → APK for your own device check.
 - ☐ `npx eas-cli@latest build --profile production --platform android` → `.aab`.
