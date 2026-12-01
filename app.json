@@ -68,6 +68,12 @@
     "experiments": {
       "typedRoutes": true
     },
-    "backgroundColor": "#05090A"
+    "backgroundColor": "#05090A",
+    "extra": {
+      "eas": {
+        "projectId": "9312c529-54bd-4590-9e35-def5d5356b93"
+      }
+    },
+    "owner": "bartlfs-team"
   }
 }
