@@ -1,0 +1,149 @@
+[
+  {
+    "code": "F35",
+    "role": "airborne",
+    "emitterId": "f-35a",
+    "toneHz": 1400,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "F22",
+    "role": "airborne",
+    "emitterId": "f-22a",
+    "toneHz": 1500,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "F16",
+    "role": "airborne",
+    "emitterId": "f-16v",
+    "toneHz": 1200,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "F15",
+    "role": "airborne",
+    "emitterId": "f-15ex",
+    "toneHz": 1100,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "F18",
+    "role": "airborne",
+    "emitterId": "fa-18ef",
+    "toneHz": 1250,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "RFL",
+    "role": "airborne",
+    "emitterId": "rafale",
+    "toneHz": 1300,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "EF",
+    "role": "airborne",
+    "emitterId": "typhoon",
+    "toneHz": 1350,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "GRP",
+    "role": "airborne",
+    "emitterId": "gripen-e",
+    "toneHz": 1150,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "S57",
+    "role": "airborne",
+    "emitterId": "su-57",
+    "toneHz": 950,
+    "pattern": "warble"
+  },
+  {
+    "code": "S35",
+    "role": "airborne",
+    "emitterId": "su-35s",
+    "toneHz": 900,
+    "pattern": "warble"
+  },
+  {
+    "code": "S30",
+    "role": "airborne",
+    "emitterId": "su-30sm",
+    "toneHz": 850,
+    "pattern": "warble"
+  },
+  {
+    "code": "M29",
+    "role": "airborne",
+    "emitterId": "mig-29",
+    "toneHz": 800,
+    "pattern": "warble"
+  },
+  {
+    "code": "UAV",
+    "role": "airborne",
+    "emitterId": "mq-9a",
+    "toneHz": 600,
+    "pattern": "steady"
+  },
+  {
+    "code": "PT",
+    "role": "sam_track",
+    "emitterId": "patriot",
+    "toneHz": 1800,
+    "pattern": "steady"
+  },
+  {
+    "code": "IR",
+    "role": "sam_search",
+    "emitterId": "iris-t-slm",
+    "toneHz": 700,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "NS",
+    "role": "sam_search",
+    "emitterId": "nasams",
+    "toneHz": 750,
+    "pattern": "pulsed"
+  },
+  {
+    "code": "SM",
+    "role": "sam_track",
+    "emitterId": "samp-t",
+    "toneHz": 1700,
+    "pattern": "steady"
+  },
+  {
+    "code": "S4",
+    "role": "sam_track",
+    "emitterId": "s-400",
+    "toneHz": 1600,
+    "pattern": "warble"
+  },
+  {
+    "code": "BK",
+    "role": "sam_track",
+    "emitterId": "buk-m3",
+    "toneHz": 1650,
+    "pattern": "warble"
+  },
+  {
+    "code": "PS",
+    "role": "sam_track",
+    "emitterId": "pantsir-s1",
+    "toneHz": 2000,
+    "pattern": "warble"
+  },
+  {
+    "code": "GP",
+    "role": "aaa",
+    "emitterId": "gepard",
+    "toneHz": 2200,
+    "pattern": "pulsed"
+  }
+]

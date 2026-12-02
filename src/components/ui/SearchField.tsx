@@ -1,0 +1,35 @@
+import { Pressable, Text, TextInput, View } from 'react-native';
+
+import { HUD } from '@/theme/hud';
+
+export function SearchField({
+  value,
+  onChangeText,
+  placeholder = 'Search',
+}: {
+  value: string;
+  onChangeText: (t: string) => void;
+  placeholder?: string;
+}) {
+  return (
+    <View className="min-h-11 flex-row items-center border border-hud-border bg-hud-panel px-3">
+      <Text className="mr-2 font-mono text-hud-primary">{'>'}</Text>
+      <TextInput
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor={HUD.muted}
+        autoCorrect={false}
+        autoCapitalize="none"
+        returnKeyType="search"
+        accessibilityLabel={placeholder}
+        className="flex-1 py-2 font-mono text-sm text-hud-text"
+      />
+      {value ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => onChangeText('')} hitSlop={12}>
+          <Text className="font-mono text-hud-muted">✕</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}

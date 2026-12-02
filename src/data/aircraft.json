@@ -1,0 +1,1279 @@
+[
+  {
+    "id": "f-35a",
+    "name": "F-35A Lightning II",
+    "manufacturer": "Lockheed Martin",
+    "originCountry": "USA",
+    "category": "fighter",
+    "generation": "5",
+    "firstFlight": 2006,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 15.7,
+      "wingspanM": 10.7,
+      "emptyWeightKg": 13290,
+      "maxTakeoffWeightKg": 31800,
+      "maxSpeedMach": 1.6,
+      "maxSpeedKmh": 1930,
+      "combatRadiusKm": 1090,
+      "ferryRangeKm": 2800,
+      "serviceCeilingM": 15240,
+      "thrustToWeight": 0.87,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "AN/APG-81",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 160,
+      "rcsSquareMeters": 0.005,
+      "hasIrst": true,
+      "rwrCode": "F35"
+    },
+    "ratings": {
+      "speed": 64,
+      "agility": 72,
+      "avionics": 98,
+      "stealth": 68,
+      "payload": 58,
+      "range": 55
+    },
+    "hardpointsCount": 11,
+    "maxPayloadKg": 8160,
+    "compatibleWeapons": [
+      "aim-120d",
+      "aim-9x",
+      "gbu-39",
+      "jdam",
+      "jassm"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "CAP (stealth)",
+        "pylons": {
+          "4": "aim-120d",
+          "5": "aim-120d",
+          "7": "aim-120d",
+          "8": "aim-120d"
+        }
+      },
+      {
+        "missionName": "Strike",
+        "pylons": {
+          "4": "aim-120d",
+          "5": "jdam",
+          "7": "jdam",
+          "8": "aim-120d"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/f-35a.webp",
+      "silhouetteTop": "silhouettes/f-35a-top.svg",
+      "silhouetteFront": "silhouettes/f-35a-front.svg",
+      "silhouetteSide": "silhouettes/f-35a-side.svg"
+    },
+    "summary": {
+      "en": "Single-engine stealth multirole fighter built around sensor fusion and networked situational awareness.",
+      "uk": "Одномоторний малопомітний багатоцільовий винищувач, побудований навколо злиття даних сенсорів і мережевої обізнаності.",
+      "pl": "Jednosilnikowy wielozadaniowy myśliwiec stealth oparty na fuzji danych z sensorów i sieciowej świadomości sytuacyjnej."
+    },
+    "combatHistory": {
+      "en": "Entered US Air Force service in 2016; operated by a growing list of allied air forces.",
+      "uk": "Прийнятий на озброєння ВПС США у 2016 році; експлуатується дедалі більшою кількістю союзних ВПС.",
+      "pl": "Wprowadzony do służby w USAF w 2016 r.; użytkowany przez coraz więcej sojuszniczych sił powietrznych."
+    }
+  },
+  {
+    "id": "f-22a",
+    "name": "F-22A Raptor",
+    "manufacturer": "Lockheed Martin / Boeing",
+    "originCountry": "USA",
+    "category": "fighter",
+    "generation": "5",
+    "firstFlight": 1997,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 18.9,
+      "wingspanM": 13.56,
+      "emptyWeightKg": 19700,
+      "maxTakeoffWeightKg": 38000,
+      "maxSpeedMach": 2.25,
+      "maxSpeedKmh": 2410,
+      "combatRadiusKm": 850,
+      "ferryRangeKm": 3000,
+      "serviceCeilingM": 19800,
+      "thrustToWeight": 1.08,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "AN/APG-77",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 240,
+      "rcsSquareMeters": 0.0001,
+      "hasIrst": false,
+      "rwrCode": "F22"
+    },
+    "ratings": {
+      "speed": 90,
+      "agility": 97,
+      "avionics": 92,
+      "stealth": 100,
+      "payload": 57,
+      "range": 43
+    },
+    "hardpointsCount": 12,
+    "maxPayloadKg": 8000,
+    "compatibleWeapons": [
+      "aim-120d",
+      "aim-9x",
+      "gbu-39",
+      "jdam"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "Air dominance",
+        "pylons": {
+          "5": "aim-9x",
+          "6": "aim-120d",
+          "7": "aim-120d",
+          "8": "aim-120d",
+          "9": "aim-120d",
+          "10": "aim-120d",
+          "11": "aim-120d",
+          "12": "aim-9x"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/f-22a.webp",
+      "silhouetteTop": "silhouettes/f-22a-top.svg",
+      "silhouetteFront": "silhouettes/f-22a-front.svg",
+      "silhouetteSide": "silhouettes/f-22a-side.svg"
+    },
+    "summary": {
+      "en": "Twin-engine stealth air-superiority fighter with supercruise and thrust vectoring.",
+      "uk": "Двомоторний малопомітний винищувач завоювання переваги в повітрі з надзвуковим крейсерським польотом і керованим вектором тяги.",
+      "pl": "Dwusilnikowy myśliwiec przewagi powietrznej stealth z supercruise i wektorowaniem ciągu."
+    },
+    "combatHistory": {
+      "en": "Operational with the US Air Force since 2005; production ended in 2011 after 195 aircraft.",
+      "uk": "На озброєнні ВПС США з 2005 року; виробництво завершено у 2011 році після 195 машин.",
+      "pl": "W służbie USAF od 2005 r.; produkcję zakończono w 2011 r. po 195 egzemplarzach."
+    }
+  },
+  {
+    "id": "f-16v",
+    "name": "F-16 Block 70/72 (F-16V)",
+    "manufacturer": "Lockheed Martin",
+    "originCountry": "USA",
+    "category": "fighter",
+    "generation": "4+",
+    "firstFlight": 2015,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 15.06,
+      "wingspanM": 9.96,
+      "emptyWeightKg": 9900,
+      "maxTakeoffWeightKg": 21770,
+      "maxSpeedMach": 2,
+      "maxSpeedKmh": 2120,
+      "combatRadiusKm": 550,
+      "ferryRangeKm": 4220,
+      "serviceCeilingM": 15240,
+      "thrustToWeight": 1.1,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "AN/APG-83 SABR",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 120,
+      "rcsSquareMeters": 1.2,
+      "hasIrst": false,
+      "rwrCode": "F16"
+    },
+    "ratings": {
+      "speed": 80,
+      "agility": 90,
+      "avionics": 82,
+      "stealth": 22,
+      "payload": 55,
+      "range": 28
+    },
+    "hardpointsCount": 11,
+    "maxPayloadKg": 7700,
+    "compatibleWeapons": [
+      "aim-120d",
+      "aim-9x",
+      "iris-t",
+      "agm-88",
+      "gbu-39",
+      "jdam",
+      "jassm"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "CAP",
+        "pylons": {
+          "1": "aim-9x",
+          "2": "aim-120d",
+          "3": "aim-120d",
+          "9": "aim-120d",
+          "10": "aim-120d",
+          "11": "aim-9x"
+        }
+      },
+      {
+        "missionName": "SEAD",
+        "pylons": {
+          "1": "aim-9x",
+          "2": "aim-120d",
+          "3": "agm-88",
+          "9": "agm-88",
+          "10": "aim-120d",
+          "11": "aim-9x"
+        }
+      },
+      {
+        "missionName": "Strike",
+        "pylons": {
+          "1": "aim-9x",
+          "2": "aim-120d",
+          "3": "jdam",
+          "9": "jdam",
+          "10": "aim-120d",
+          "11": "aim-9x"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/f-16v.webp",
+      "silhouetteTop": "silhouettes/f-16v-top.svg",
+      "silhouetteFront": "silhouettes/f-16v-front.svg",
+      "silhouetteSide": "silhouettes/f-16v-side.svg"
+    },
+    "summary": {
+      "en": "Latest production standard of the F-16 with an AESA radar, new mission computer and modern cockpit displays.",
+      "uk": "Найновіший серійний стандарт F-16 з АФАР, новим місійним комп’ютером і сучасними дисплеями кабіни.",
+      "pl": "Najnowszy standard produkcyjny F-16 z radarem AESA, nowym komputerem misji i nowoczesnymi wyświetlaczami."
+    },
+    "combatHistory": {
+      "en": "The F-16 family has flown since 1974 with over 4,600 built; Block 70/72 deliveries began in 2023.",
+      "uk": "Сімейство F-16 літає з 1974 року, збудовано понад 4600 машин; постачання Block 70/72 почалися у 2023 році.",
+      "pl": "Rodzina F-16 lata od 1974 r., zbudowano ponad 4600 egzemplarzy; dostawy Block 70/72 ruszyły w 2023 r."
+    }
+  },
+  {
+    "id": "f-15ex",
+    "name": "F-15EX Eagle II",
+    "manufacturer": "Boeing",
+    "originCountry": "USA",
+    "category": "fighter",
+    "generation": "4+",
+    "firstFlight": 2021,
+    "inService": true,
+    "specs": {
+      "crew": 2,
+      "lengthM": 19.43,
+      "wingspanM": 13.05,
+      "emptyWeightKg": 14300,
+      "maxTakeoffWeightKg": 36700,
+      "maxSpeedMach": 2.5,
+      "maxSpeedKmh": 2650,
+      "combatRadiusKm": 1270,
+      "ferryRangeKm": 3900,
+      "serviceCeilingM": 18200,
+      "thrustToWeight": 1,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "AN/APG-82(V)1",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 200,
+      "rcsSquareMeters": 10,
+      "hasIrst": true,
+      "rwrCode": "F15"
+    },
+    "ratings": {
+      "speed": 100,
+      "agility": 78,
+      "avionics": 88,
+      "stealth": 5,
+      "payload": 96,
+      "range": 64
+    },
+    "hardpointsCount": 12,
+    "maxPayloadKg": 13400,
+    "compatibleWeapons": [
+      "aim-120d",
+      "aim-9x",
+      "jassm",
+      "gbu-39",
+      "jdam"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "CAP (heavy)",
+        "pylons": {
+          "1": "aim-9x",
+          "2": "aim-120d",
+          "3": "aim-120d",
+          "4": "aim-120d",
+          "5": "aim-120d",
+          "6": "aim-120d",
+          "7": "aim-120d",
+          "8": "aim-120d",
+          "9": "aim-120d",
+          "10": "aim-120d",
+          "11": "aim-120d",
+          "12": "aim-9x"
+        }
+      },
+      {
+        "missionName": "Standoff strike",
+        "pylons": {
+          "1": "aim-9x",
+          "2": "aim-120d",
+          "5": "jassm",
+          "8": "jassm",
+          "11": "aim-120d",
+          "12": "aim-9x"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/f-15ex.webp",
+      "silhouetteTop": "silhouettes/f-15ex-top.svg",
+      "silhouetteFront": "silhouettes/f-15ex-front.svg",
+      "silhouetteSide": "silhouettes/f-15ex-side.svg"
+    },
+    "summary": {
+      "en": "Modernised two-seat Eagle with fly-by-wire controls, digital cockpit and very high payload capacity.",
+      "uk": "Модернізований двомісний Eagle з електродистанційною системою керування, цифровою кабіною та дуже великим бойовим навантаженням.",
+      "pl": "Zmodernizowany dwumiejscowy Eagle ze sterowaniem fly-by-wire, cyfrowym kokpitem i bardzo dużym udźwigiem."
+    },
+    "combatHistory": {
+      "en": "Ordered by the US Air Force to replace older F-15C/D; first aircraft delivered in 2021.",
+      "uk": "Замовлений ВПС США на заміну старих F-15C/D; перші машини передані у 2021 році.",
+      "pl": "Zamówiony przez USAF jako następca starszych F-15C/D; pierwsze egzemplarze dostarczono w 2021 r."
+    }
+  },
+  {
+    "id": "fa-18ef",
+    "name": "F/A-18E/F Super Hornet",
+    "manufacturer": "Boeing",
+    "originCountry": "USA",
+    "category": "fighter",
+    "generation": "4+",
+    "firstFlight": 1995,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 18.31,
+      "wingspanM": 13.62,
+      "emptyWeightKg": 14550,
+      "maxTakeoffWeightKg": 29940,
+      "maxSpeedMach": 1.8,
+      "maxSpeedKmh": 1915,
+      "combatRadiusKm": 720,
+      "ferryRangeKm": 3330,
+      "serviceCeilingM": 15000,
+      "thrustToWeight": 0.93,
+      "gLimit": "+7.5 / -3"
+    },
+    "sensors": {
+      "radarName": "AN/APG-79",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 150,
+      "rcsSquareMeters": 1,
+      "hasIrst": true,
+      "rwrCode": "F18"
+    },
+    "ratings": {
+      "speed": 72,
+      "agility": 80,
+      "avionics": 86,
+      "stealth": 24,
+      "payload": 57,
+      "range": 36
+    },
+    "hardpointsCount": 11,
+    "maxPayloadKg": 8050,
+    "compatibleWeapons": [
+      "aim-120d",
+      "aim-9x",
+      "agm-88",
+      "jassm",
+      "jdam"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "CAP",
+        "pylons": {
+          "1": "aim-9x",
+          "2": "aim-120d",
+          "3": "aim-120d",
+          "5": "aim-120d",
+          "7": "aim-120d",
+          "9": "aim-120d",
+          "10": "aim-120d",
+          "11": "aim-9x"
+        }
+      },
+      {
+        "missionName": "SEAD",
+        "pylons": {
+          "1": "aim-9x",
+          "2": "aim-120d",
+          "3": "agm-88",
+          "9": "agm-88",
+          "10": "aim-120d",
+          "11": "aim-9x"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/fa-18ef.webp",
+      "silhouetteTop": "silhouettes/fa-18ef-top.svg",
+      "silhouetteFront": "silhouettes/fa-18ef-front.svg",
+      "silhouetteSide": "silhouettes/fa-18ef-side.svg"
+    },
+    "summary": {
+      "en": "Carrier-based multirole fighter; the F model is a two-seater used for strike and electronic attack roles.",
+      "uk": "Палубний багатоцільовий винищувач; двомісна версія F використовується для ударних завдань і радіоелектронної атаки.",
+      "pl": "Pokładowy myśliwiec wielozadaniowy; dwumiejscowa wersja F służy do zadań uderzeniowych i walki elektronicznej."
+    },
+    "combatHistory": {
+      "en": "Backbone of US Navy carrier air wings since 2001; also operated by Australia and Kuwait.",
+      "uk": "Основа палубних авіакрил ВМС США з 2001 року; також на озброєнні Австралії та Кувейту.",
+      "pl": "Trzon skrzydeł lotniczych lotniskowców US Navy od 2001 r.; używany także przez Australię i Kuwejt."
+    }
+  },
+  {
+    "id": "rafale",
+    "name": "Rafale F4",
+    "manufacturer": "Dassault Aviation",
+    "originCountry": "France",
+    "category": "fighter",
+    "generation": "4++",
+    "firstFlight": 1986,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 15.27,
+      "wingspanM": 10.8,
+      "emptyWeightKg": 10300,
+      "maxTakeoffWeightKg": 24500,
+      "maxSpeedMach": 1.8,
+      "maxSpeedKmh": 1912,
+      "combatRadiusKm": 1850,
+      "ferryRangeKm": 3700,
+      "serviceCeilingM": 15835,
+      "thrustToWeight": 0.99,
+      "gLimit": "+9 / -3.6"
+    },
+    "sensors": {
+      "radarName": "RBE2-AA",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 140,
+      "rcsSquareMeters": 1,
+      "hasIrst": true,
+      "rwrCode": "RFL"
+    },
+    "ratings": {
+      "speed": 72,
+      "agility": 92,
+      "avionics": 88,
+      "stealth": 24,
+      "payload": 68,
+      "range": 93
+    },
+    "hardpointsCount": 14,
+    "maxPayloadKg": 9500,
+    "compatibleWeapons": [
+      "meteor",
+      "storm-shadow"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "CAP",
+        "pylons": {
+          "3": "meteor",
+          "4": "meteor",
+          "11": "meteor",
+          "12": "meteor"
+        }
+      },
+      {
+        "missionName": "Deep strike",
+        "pylons": {
+          "3": "meteor",
+          "6": "storm-shadow",
+          "9": "storm-shadow",
+          "12": "meteor"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/rafale.webp",
+      "silhouetteTop": "silhouettes/rafale-top.svg",
+      "silhouetteFront": "silhouettes/rafale-front.svg",
+      "silhouetteSide": "silhouettes/rafale-side.svg"
+    },
+    "summary": {
+      "en": "French twin-engine omnirole fighter able to fly air-defence, strike and reconnaissance tasks in one sortie.",
+      "uk": "Французький двомоторний «омніроль»-винищувач, здатний виконувати ППО, удар і розвідку в одному вильоті.",
+      "pl": "Francuski dwusilnikowy myśliwiec omnirole zdolny do obrony powietrznej, uderzeń i rozpoznania w jednym locie."
+    },
+    "combatHistory": {
+      "en": "In French service since 2001 (Navy) and 2006 (Air Force); exported to several countries.",
+      "uk": "На озброєнні Франції з 2001 року (флот) і 2006 року (ВПС); експортований до кількох країн.",
+      "pl": "We francuskiej służbie od 2001 r. (marynarka) i 2006 r. (lotnictwo); eksportowany do kilku krajów."
+    }
+  },
+  {
+    "id": "typhoon",
+    "name": "Eurofighter Typhoon",
+    "manufacturer": "Eurofighter GmbH",
+    "originCountry": "European (multinational)",
+    "category": "fighter",
+    "generation": "4++",
+    "firstFlight": 1994,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 15.96,
+      "wingspanM": 10.95,
+      "emptyWeightKg": 11000,
+      "maxTakeoffWeightKg": 23500,
+      "maxSpeedMach": 2,
+      "maxSpeedKmh": 2495,
+      "combatRadiusKm": 1390,
+      "ferryRangeKm": 3790,
+      "serviceCeilingM": 16765,
+      "thrustToWeight": 1.15,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "CAPTOR-E",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 180,
+      "rcsSquareMeters": 0.5,
+      "hasIrst": true,
+      "rwrCode": "EF"
+    },
+    "ratings": {
+      "speed": 80,
+      "agility": 94,
+      "avionics": 85,
+      "stealth": 30,
+      "payload": 64,
+      "range": 70
+    },
+    "hardpointsCount": 13,
+    "maxPayloadKg": 9000,
+    "compatibleWeapons": [
+      "meteor",
+      "iris-t",
+      "storm-shadow"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "QRA / CAP",
+        "pylons": {
+          "1": "iris-t",
+          "5": "meteor",
+          "6": "meteor",
+          "8": "meteor",
+          "9": "meteor",
+          "13": "iris-t"
+        }
+      },
+      {
+        "missionName": "Deep strike",
+        "pylons": {
+          "1": "iris-t",
+          "3": "storm-shadow",
+          "5": "meteor",
+          "9": "meteor",
+          "11": "storm-shadow",
+          "13": "iris-t"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/typhoon.webp",
+      "silhouetteTop": "silhouettes/typhoon-top.svg",
+      "silhouetteFront": "silhouettes/typhoon-front.svg",
+      "silhouetteSide": "silhouettes/typhoon-side.svg"
+    },
+    "summary": {
+      "en": "Canard-delta twin-engine fighter optimised for high-altitude, high-speed air combat.",
+      "uk": "Двомоторний винищувач схеми «качка» з трикутним крилом, оптимізований для швидкісного висотного повітряного бою.",
+      "pl": "Dwusilnikowy myśliwiec w układzie kaczki z deltą, zoptymalizowany do szybkiej walki na dużej wysokości."
+    },
+    "combatHistory": {
+      "en": "Developed by the UK, Germany, Italy and Spain; in service since 2003 with several export users.",
+      "uk": "Розроблений Великою Британією, Німеччиною, Італією та Іспанією; на озброєнні з 2003 року, має кількох експортних замовників.",
+      "pl": "Opracowany przez Wielką Brytanię, Niemcy, Włochy i Hiszpanię; w służbie od 2003 r., ma kilku odbiorców eksportowych."
+    }
+  },
+  {
+    "id": "gripen-e",
+    "name": "JAS 39 Gripen E",
+    "manufacturer": "Saab",
+    "originCountry": "Sweden",
+    "category": "fighter",
+    "generation": "4++",
+    "firstFlight": 2017,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 15.2,
+      "wingspanM": 8.6,
+      "emptyWeightKg": 8000,
+      "maxTakeoffWeightKg": 16500,
+      "maxSpeedMach": 2,
+      "maxSpeedKmh": 2460,
+      "combatRadiusKm": 1300,
+      "ferryRangeKm": 4000,
+      "serviceCeilingM": 16000,
+      "thrustToWeight": 0.97,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "Raven ES-05",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 130,
+      "rcsSquareMeters": 0.5,
+      "hasIrst": true,
+      "rwrCode": "GRP"
+    },
+    "ratings": {
+      "speed": 80,
+      "agility": 88,
+      "avionics": 87,
+      "stealth": 30,
+      "payload": 51,
+      "range": 65
+    },
+    "hardpointsCount": 10,
+    "maxPayloadKg": 7200,
+    "compatibleWeapons": [
+      "meteor",
+      "iris-t",
+      "gbu-39"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "CAP",
+        "pylons": {
+          "1": "iris-t",
+          "3": "meteor",
+          "4": "meteor",
+          "7": "meteor",
+          "8": "meteor",
+          "10": "iris-t"
+        }
+      },
+      {
+        "missionName": "Strike",
+        "pylons": {
+          "1": "iris-t",
+          "3": "meteor",
+          "4": "gbu-39",
+          "7": "gbu-39",
+          "8": "meteor",
+          "10": "iris-t"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/gripen-e.webp",
+      "silhouetteTop": "silhouettes/gripen-e-top.svg",
+      "silhouetteFront": "silhouettes/gripen-e-front.svg",
+      "silhouetteSide": "silhouettes/gripen-e-side.svg"
+    },
+    "summary": {
+      "en": "Light single-engine fighter designed for dispersed road-base operations and low operating cost.",
+      "uk": "Легкий одномоторний винищувач, створений для розосередженого базування на дорогах і низької вартості експлуатації.",
+      "pl": "Lekki jednosilnikowy myśliwiec zaprojektowany do rozproszonego bazowania na drogach i niskich kosztów eksploatacji."
+    },
+    "combatHistory": {
+      "en": "Ordered by Sweden and Brazil; deliveries of the E version began in 2019.",
+      "uk": "Замовлений Швецією та Бразилією; постачання версії E почалися у 2019 році.",
+      "pl": "Zamówiony przez Szwecję i Brazylię; dostawy wersji E rozpoczęły się w 2019 r."
+    }
+  },
+  {
+    "id": "su-57",
+    "name": "Su-57",
+    "natoCode": "Felon",
+    "manufacturer": "Sukhoi",
+    "originCountry": "Russia",
+    "category": "fighter",
+    "generation": "5",
+    "firstFlight": 2010,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 20.1,
+      "wingspanM": 14.1,
+      "emptyWeightKg": 18000,
+      "maxTakeoffWeightKg": 35000,
+      "maxSpeedMach": 2,
+      "maxSpeedKmh": 2135,
+      "combatRadiusKm": 1250,
+      "ferryRangeKm": 3500,
+      "serviceCeilingM": 20000,
+      "thrustToWeight": 1.02,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "N036 Byelka",
+      "radarType": "AESA",
+      "detectionRangeVs3m2Km": 220,
+      "rcsSquareMeters": 0.3,
+      "hasIrst": true,
+      "rwrCode": "S57"
+    },
+    "ratings": {
+      "speed": 80,
+      "agility": 95,
+      "avionics": 80,
+      "stealth": 34,
+      "payload": 71,
+      "range": 63
+    },
+    "hardpointsCount": 12,
+    "maxPayloadKg": 10000,
+    "compatibleWeapons": [
+      "r-77-1",
+      "r-73",
+      "r-37m"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "Air superiority",
+        "pylons": {
+          "3": "r-73",
+          "5": "r-77-1",
+          "6": "r-77-1",
+          "7": "r-77-1",
+          "8": "r-77-1",
+          "10": "r-73"
+        }
+      },
+      {
+        "missionName": "Long-range intercept",
+        "pylons": {
+          "3": "r-73",
+          "5": "r-37m",
+          "8": "r-37m",
+          "10": "r-73"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/su-57.webp",
+      "silhouetteTop": "silhouettes/su-57-top.svg",
+      "silhouetteFront": "silhouettes/su-57-front.svg",
+      "silhouetteSide": "silhouettes/su-57-side.svg"
+    },
+    "summary": {
+      "en": "Twin-engine fighter with internal weapon bays and reduced radar signature, combined with high manoeuvrability.",
+      "uk": "Двомоторний винищувач із внутрішніми відсіками озброєння та зниженою радіолокаційною помітністю в поєднанні з високою маневреністю.",
+      "pl": "Dwusilnikowy myśliwiec z wewnętrznymi komorami uzbrojenia i obniżoną wykrywalnością radarową oraz wysoką manewrowością."
+    },
+    "combatHistory": {
+      "en": "First flew in 2010; serial deliveries began in 2020 in small numbers.",
+      "uk": "Перший політ у 2010 році; серійні постачання невеликими партіями почалися у 2020 році.",
+      "pl": "Oblatany w 2010 r.; dostawy seryjne w niewielkiej liczbie ruszyły w 2020 r."
+    }
+  },
+  {
+    "id": "su-35s",
+    "name": "Su-35S",
+    "natoCode": "Flanker-E",
+    "manufacturer": "Sukhoi",
+    "originCountry": "Russia",
+    "category": "fighter",
+    "generation": "4++",
+    "firstFlight": 2008,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 21.9,
+      "wingspanM": 15.3,
+      "emptyWeightKg": 18400,
+      "maxTakeoffWeightKg": 34500,
+      "maxSpeedMach": 2.25,
+      "maxSpeedKmh": 2400,
+      "combatRadiusKm": 1600,
+      "ferryRangeKm": 3600,
+      "serviceCeilingM": 18000,
+      "thrustToWeight": 1.07,
+      "gLimit": "+9 / -2"
+    },
+    "sensors": {
+      "radarName": "N035 Irbis-E",
+      "radarType": "PESA",
+      "detectionRangeVs3m2Km": 350,
+      "rcsSquareMeters": 3,
+      "hasIrst": true,
+      "rwrCode": "S35"
+    },
+    "ratings": {
+      "speed": 90,
+      "agility": 96,
+      "avionics": 76,
+      "stealth": 15,
+      "payload": 57,
+      "range": 80
+    },
+    "hardpointsCount": 12,
+    "maxPayloadKg": 8000,
+    "compatibleWeapons": [
+      "r-77-1",
+      "r-73",
+      "r-37m"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "Air superiority",
+        "pylons": {
+          "1": "r-73",
+          "3": "r-77-1",
+          "5": "r-77-1",
+          "6": "r-77-1",
+          "7": "r-77-1",
+          "8": "r-77-1",
+          "10": "r-77-1",
+          "12": "r-73"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/su-35s.webp",
+      "silhouetteTop": "silhouettes/su-35s-top.svg",
+      "silhouetteFront": "silhouettes/su-35s-front.svg",
+      "silhouetteSide": "silhouettes/su-35s-side.svg"
+    },
+    "summary": {
+      "en": "Deeply upgraded Flanker with thrust-vectoring engines and a long-range passive phased-array radar.",
+      "uk": "Глибоко модернізований Flanker із двигунами з керованим вектором тяги та далекобійною РЛС з ПФАР.",
+      "pl": "Gruntownie zmodernizowany Flanker z silnikami z wektorowaniem ciągu i dalekozasięgowym radarem PESA."
+    },
+    "combatHistory": {
+      "en": "Serial production since 2009; operated by Russia and exported in limited numbers.",
+      "uk": "Серійне виробництво з 2009 року; на озброєнні Росії, обмежено експортувався.",
+      "pl": "Produkcja seryjna od 2009 r.; używany przez Rosję i eksportowany w ograniczonej liczbie."
+    }
+  },
+  {
+    "id": "su-30sm",
+    "name": "Su-30SM",
+    "natoCode": "Flanker-H",
+    "manufacturer": "Irkut",
+    "originCountry": "Russia",
+    "category": "fighter",
+    "generation": "4+",
+    "firstFlight": 2012,
+    "inService": true,
+    "specs": {
+      "crew": 2,
+      "lengthM": 21.94,
+      "wingspanM": 14.7,
+      "emptyWeightKg": 18800,
+      "maxTakeoffWeightKg": 38800,
+      "maxSpeedMach": 2,
+      "maxSpeedKmh": 2120,
+      "combatRadiusKm": 1500,
+      "ferryRangeKm": 3000,
+      "serviceCeilingM": 17300,
+      "thrustToWeight": 0.96,
+      "gLimit": "+9 / -3"
+    },
+    "sensors": {
+      "radarName": "N011M Bars",
+      "radarType": "PESA",
+      "detectionRangeVs3m2Km": 200,
+      "rcsSquareMeters": 10,
+      "hasIrst": true,
+      "rwrCode": "S30"
+    },
+    "ratings": {
+      "speed": 80,
+      "agility": 90,
+      "avionics": 70,
+      "stealth": 5,
+      "payload": 57,
+      "range": 75
+    },
+    "hardpointsCount": 12,
+    "maxPayloadKg": 8000,
+    "compatibleWeapons": [
+      "r-77-1",
+      "r-73"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "Air superiority",
+        "pylons": {
+          "1": "r-73",
+          "3": "r-77-1",
+          "5": "r-77-1",
+          "6": "r-77-1",
+          "7": "r-77-1",
+          "8": "r-77-1",
+          "10": "r-77-1",
+          "12": "r-73"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/su-30sm.webp",
+      "silhouetteTop": "silhouettes/su-30sm-top.svg",
+      "silhouetteFront": "silhouettes/su-30sm-front.svg",
+      "silhouetteSide": "silhouettes/su-30sm-side.svg"
+    },
+    "summary": {
+      "en": "Two-seat multirole Flanker with canards and thrust vectoring, derived from the Su-30MKI family.",
+      "uk": "Двомісний багатоцільовий Flanker із ПГО та керованим вектором тяги, похідний від сімейства Су-30МКІ.",
+      "pl": "Dwumiejscowy wielozadaniowy Flanker z przednim usterzeniem i wektorowaniem ciągu, wywodzący się z rodziny Su-30MKI."
+    },
+    "combatHistory": {
+      "en": "In service since 2012 with the Russian Air Force and Navy aviation.",
+      "uk": "На озброєнні ВПС і морської авіації Росії з 2012 року.",
+      "pl": "W służbie rosyjskich sił powietrznych i lotnictwa marynarki od 2012 r."
+    }
+  },
+  {
+    "id": "mig-29",
+    "name": "MiG-29 (9.12)",
+    "natoCode": "Fulcrum-A",
+    "manufacturer": "Mikoyan",
+    "originCountry": "USSR / Russia",
+    "category": "fighter",
+    "generation": "4",
+    "firstFlight": 1977,
+    "inService": true,
+    "specs": {
+      "crew": 1,
+      "lengthM": 17.32,
+      "wingspanM": 11.36,
+      "emptyWeightKg": 11000,
+      "maxTakeoffWeightKg": 18000,
+      "maxSpeedMach": 2.25,
+      "maxSpeedKmh": 2400,
+      "combatRadiusKm": 700,
+      "ferryRangeKm": 2100,
+      "serviceCeilingM": 18000,
+      "thrustToWeight": 1.09,
+      "gLimit": "+9 / -2.5"
+    },
+    "sensors": {
+      "radarName": "N019 Rubin",
+      "radarType": "Pulse-Doppler",
+      "detectionRangeVs3m2Km": 70,
+      "rcsSquareMeters": 5,
+      "hasIrst": true,
+      "rwrCode": "M29"
+    },
+    "ratings": {
+      "speed": 90,
+      "agility": 91,
+      "avionics": 45,
+      "stealth": 11,
+      "payload": 25,
+      "range": 35
+    },
+    "hardpointsCount": 7,
+    "maxPayloadKg": 3500,
+    "compatibleWeapons": [
+      "r-73"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "Point defence",
+        "pylons": {
+          "1": "r-73",
+          "2": "r-73",
+          "6": "r-73",
+          "7": "r-73"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/mig-29.webp",
+      "silhouetteTop": "silhouettes/mig-29-top.svg",
+      "silhouetteFront": "silhouettes/mig-29-front.svg",
+      "silhouetteSide": "silhouettes/mig-29-side.svg"
+    },
+    "summary": {
+      "en": "Agile twin-engine front-line fighter with a helmet-mounted sight and infrared search-and-track.",
+      "uk": "Маневрений двомоторний фронтовий винищувач з нашоломною системою цілевказання та теплопеленгатором.",
+      "pl": "Zwrotny dwusilnikowy myśliwiec frontowy z celownikiem nahełmowym i układem IRST."
+    },
+    "combatHistory": {
+      "en": "In service since 1983; one of the most widely exported fourth-generation fighters, still flown by many air forces.",
+      "uk": "На озброєнні з 1983 року; один із найпоширеніших в експорті винищувачів 4-го покоління, досі літає в багатьох ВПС.",
+      "pl": "W służbie od 1983 r.; jeden z najczęściej eksportowanych myśliwców 4. generacji, wciąż używany przez wiele sił powietrznych."
+    }
+  },
+  {
+    "id": "mq-9a",
+    "name": "MQ-9A Reaper",
+    "manufacturer": "General Atomics",
+    "originCountry": "USA",
+    "category": "uav_strike",
+    "generation": "UAV",
+    "firstFlight": 2001,
+    "inService": true,
+    "specs": {
+      "crew": 0,
+      "lengthM": 11,
+      "wingspanM": 20,
+      "emptyWeightKg": 2223,
+      "maxTakeoffWeightKg": 4760,
+      "maxSpeedMach": 0.39,
+      "maxSpeedKmh": 480,
+      "combatRadiusKm": 900,
+      "ferryRangeKm": 1850,
+      "serviceCeilingM": 15240,
+      "thrustToWeight": 0,
+      "gLimit": "n/a"
+    },
+    "sensors": {
+      "radarName": "AN/APY-8 Lynx II",
+      "radarType": "SAR",
+      "detectionRangeVs3m2Km": 0,
+      "rcsSquareMeters": 1,
+      "hasIrst": false,
+      "rwrCode": "UAV"
+    },
+    "ratings": {
+      "speed": 16,
+      "agility": 10,
+      "avionics": 75,
+      "stealth": 24,
+      "payload": 12,
+      "range": 45
+    },
+    "hardpointsCount": 7,
+    "maxPayloadKg": 1700,
+    "compatibleWeapons": [
+      "jdam"
+    ],
+    "presetLoadouts": [
+      {
+        "missionName": "Armed overwatch",
+        "pylons": {
+          "2": "jdam",
+          "6": "jdam"
+        }
+      }
+    ],
+    "media": {
+      "heroImage": "images/mq-9a.webp",
+      "silhouetteTop": "silhouettes/mq-9a-top.svg",
+      "silhouetteFront": "silhouettes/mq-9a-front.svg",
+      "silhouetteSide": "silhouettes/mq-9a-side.svg",
+      "soundSample": "audio/mq-9a.m4a"
+    },
+    "summary": {
+      "en": "Turboprop medium-altitude long-endurance drone for armed reconnaissance, with roughly 27 hours of endurance.",
+      "uk": "Турбогвинтовий середньовисотний БПЛА великої тривалості польоту для озброєної розвідки, тривалість польоту близько 27 годин.",
+      "pl": "Turbośmigłowy dron średniego pułapu o długiej długotrwałości lotu do uzbrojonego rozpoznania, ok. 27 godzin w powietrzu."
+    },
+    "combatHistory": {
+      "en": "In US service since 2007; operated by the US and several NATO members.",
+      "uk": "На озброєнні США з 2007 року; експлуатується США та кількома членами НАТО.",
+      "pl": "W służbie USA od 2007 r.; używany przez USA i kilka państw NATO."
+    }
+  },
+  {
+    "id": "tb2",
+    "name": "Bayraktar TB2",
+    "manufacturer": "Baykar",
+    "originCountry": "Turkey",
+    "category": "uav_strike",
+    "generation": "UAV",
+    "firstFlight": 2014,
+    "inService": true,
+    "specs": {
+      "crew": 0,
+      "lengthM": 6.5,
+      "wingspanM": 12,
+      "emptyWeightKg": 420,
+      "maxTakeoffWeightKg": 700,
+      "maxSpeedMach": 0.18,
+      "maxSpeedKmh": 220,
+      "combatRadiusKm": 150,
+      "ferryRangeKm": 300,
+      "serviceCeilingM": 7620,
+      "thrustToWeight": 0,
+      "gLimit": "n/a"
+    },
+    "sensors": {
+      "radarName": "EO/IR turret",
+      "radarType": "Optical",
+      "detectionRangeVs3m2Km": 0,
+      "rcsSquareMeters": 0.5,
+      "hasIrst": false,
+      "rwrCode": "UAV"
+    },
+    "ratings": {
+      "speed": 7,
+      "agility": 8,
+      "avionics": 55,
+      "stealth": 30,
+      "payload": 1,
+      "range": 8
+    },
+    "hardpointsCount": 4,
+    "maxPayloadKg": 150,
+    "compatibleWeapons": [],
+    "presetLoadouts": [],
+    "media": {
+      "heroImage": "images/tb2.webp",
+      "silhouetteTop": "silhouettes/tb2-top.svg",
+      "silhouetteFront": "silhouettes/tb2-front.svg",
+      "silhouetteSide": "silhouettes/tb2-side.svg",
+      "soundSample": "audio/tb2.m4a"
+    },
+    "summary": {
+      "en": "Tactical medium-altitude long-endurance drone with a piston engine and line-of-sight datalink.",
+      "uk": "Тактичний середньовисотний БПЛА великої тривалості польоту з поршневим двигуном і каналом зв’язку прямої видимості.",
+      "pl": "Taktyczny dron średniego pułapu o długiej długotrwałości lotu z silnikiem tłokowym i łączem w linii wzroku."
+    },
+    "combatHistory": {
+      "en": "In service since 2014 and exported to more than 30 countries.",
+      "uk": "На озброєнні з 2014 року, експортований до понад 30 країн.",
+      "pl": "W służbie od 2014 r., wyeksportowany do ponad 30 krajów."
+    }
+  },
+  {
+    "id": "shahed-136",
+    "name": "Shahed-136 / Geran-2",
+    "manufacturer": "HESA",
+    "originCountry": "Iran",
+    "category": "uav_kamikaze",
+    "generation": "UAV",
+    "firstFlight": 2021,
+    "inService": true,
+    "specs": {
+      "crew": 0,
+      "lengthM": 3.5,
+      "wingspanM": 2.5,
+      "emptyWeightKg": 150,
+      "maxTakeoffWeightKg": 200,
+      "maxSpeedMach": 0.15,
+      "maxSpeedKmh": 185,
+      "combatRadiusKm": 2000,
+      "ferryRangeKm": 2000,
+      "serviceCeilingM": 4000,
+      "thrustToWeight": 0,
+      "gLimit": "n/a"
+    },
+    "sensors": {
+      "radarName": "None (GNSS/INS)",
+      "radarType": "None",
+      "detectionRangeVs3m2Km": 0,
+      "rcsSquareMeters": 0.1,
+      "hasIrst": false,
+      "rwrCode": "UAV"
+    },
+    "ratings": {
+      "speed": 6,
+      "agility": 5,
+      "avionics": 15,
+      "stealth": 43,
+      "payload": 1,
+      "range": 100
+    },
+    "hardpointsCount": 0,
+    "maxPayloadKg": 50,
+    "compatibleWeapons": [],
+    "presetLoadouts": [],
+    "media": {
+      "heroImage": "images/shahed-136.webp",
+      "silhouetteTop": "silhouettes/shahed-136-top.svg",
+      "silhouetteFront": "silhouettes/shahed-136-front.svg",
+      "silhouetteSide": "silhouettes/shahed-136-side.svg",
+      "soundSample": "audio/shahed-136.m4a"
+    },
+    "summary": {
+      "en": "Delta-wing one-way attack drone with a piston engine and satellite/inertial navigation. Year shown is first public appearance.",
+      "uk": "Ударний БПЛА одноразового застосування з трикутним крилом, поршневим двигуном і супутниково-інерційною навігацією. Рік — перша публічна поява.",
+      "pl": "Jednorazowy dron uderzeniowy w układzie delta z silnikiem tłokowym i nawigacją satelitarno-inercyjną. Rok to pierwsze publiczne pokazanie."
+    },
+    "combatHistory": {
+      "en": "Produced in large numbers and also manufactured under licence abroad under the Geran-2 designation.",
+      "uk": "Виготовляється у великих кількостях, також виробляється за кордоном під позначенням «Герань-2».",
+      "pl": "Produkowany w dużych ilościach, wytwarzany także za granicą pod oznaczeniem Geran-2."
+    }
+  },
+  {
+    "id": "rq-4b",
+    "name": "RQ-4B Global Hawk",
+    "manufacturer": "Northrop Grumman",
+    "originCountry": "USA",
+    "category": "uav_recon",
+    "generation": "UAV",
+    "firstFlight": 1998,
+    "inService": true,
+    "specs": {
+      "crew": 0,
+      "lengthM": 14.5,
+      "wingspanM": 39.9,
+      "emptyWeightKg": 6781,
+      "maxTakeoffWeightKg": 14628,
+      "maxSpeedMach": 0.6,
+      "maxSpeedKmh": 630,
+      "combatRadiusKm": 11000,
+      "ferryRangeKm": 22780,
+      "serviceCeilingM": 18288,
+      "thrustToWeight": 0,
+      "gLimit": "n/a"
+    },
+    "sensors": {
+      "radarName": "MP-RTIP / ASIP",
+      "radarType": "SAR",
+      "detectionRangeVs3m2Km": 0,
+      "rcsSquareMeters": 1,
+      "hasIrst": false,
+      "rwrCode": "UAV"
+    },
+    "ratings": {
+      "speed": 24,
+      "agility": 5,
+      "avionics": 90,
+      "stealth": 24,
+      "payload": 10,
+      "range": 100
+    },
+    "hardpointsCount": 0,
+    "maxPayloadKg": 1360,
+    "compatibleWeapons": [],
+    "presetLoadouts": [],
+    "media": {
+      "heroImage": "images/rq-4b.webp",
+      "silhouetteTop": "silhouettes/rq-4b-top.svg",
+      "silhouetteFront": "silhouettes/rq-4b-front.svg",
+      "silhouetteSide": "silhouettes/rq-4b-side.svg"
+    },
+    "summary": {
+      "en": "High-altitude long-endurance jet reconnaissance drone with over 30 hours of endurance.",
+      "uk": "Висотний реактивний розвідувальний БПЛА великої тривалості польоту — понад 30 годин.",
+      "pl": "Odrzutowy dron rozpoznawczy dużego pułapu o długotrwałości lotu ponad 30 godzin."
+    },
+    "combatHistory": {
+      "en": "Operated by the US Air Force since 2001; NATO operates a related fleet for alliance ground surveillance.",
+      "uk": "Експлуатується ВПС США з 2001 року; НАТО має споріднений парк для наземного спостереження альянсу.",
+      "pl": "Używany przez USAF od 2001 r.; NATO eksploatuje pokrewną flotę do rozpoznania naziemnego sojuszu."
+    }
+  }
+]

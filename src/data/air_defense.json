@@ -1,0 +1,205 @@
+[
+  {
+    "id": "patriot",
+    "name": "MIM-104 Patriot",
+    "manufacturer": "RTX (Raytheon) / Lockheed Martin",
+    "originCountry": "USA",
+    "type": "long_range",
+    "radarName": "AN/MPQ-65",
+    "detectionRangeKm": 150,
+    "engagementRangeKm": 160,
+    "engagementAltitudeMaxM": 24000,
+    "interceptors": "PAC-3 MSE, GEM-T",
+    "mobile": true,
+    "inServiceYear": 1984,
+    "inService": true,
+    "rwrCode": "PT",
+    "media": {
+      "heroImage": "images/patriot.webp",
+      "silhouetteSide": "silhouettes/patriot-side.svg"
+    },
+    "summary": {
+      "en": "Long-range air and missile defence system; PAC-3 MSE interceptors use hit-to-kill against ballistic missiles.",
+      "uk": "ЗРК великої дальності для протиповітряної та протиракетної оборони; ракети PAC-3 MSE уражають балістичні цілі прямим влученням.",
+      "pl": "System obrony powietrznej i przeciwrakietowej dalekiego zasięgu; pociski PAC-3 MSE niszczą cele balistyczne bezpośrednim trafieniem."
+    }
+  },
+  {
+    "id": "iris-t-slm",
+    "name": "IRIS-T SLM",
+    "manufacturer": "Diehl Defence",
+    "originCountry": "Germany",
+    "type": "medium_range",
+    "radarName": "TRML-4D",
+    "detectionRangeKm": 250,
+    "engagementRangeKm": 40,
+    "engagementAltitudeMaxM": 20000,
+    "interceptors": "IRIS-T SL",
+    "mobile": true,
+    "inServiceYear": 2022,
+    "inService": true,
+    "rwrCode": "IR",
+    "media": {
+      "heroImage": "images/iris-t-slm.webp",
+      "silhouetteSide": "silhouettes/iris-t-slm-side.svg"
+    },
+    "summary": {
+      "en": "Medium-range ground-based system using a vertically launched derivative of the IRIS-T missile.",
+      "uk": "Наземний ЗРК середньої дальності з ракетою вертикального пуску на базі IRIS-T.",
+      "pl": "Naziemny system średniego zasięgu z pionowo odpalanym pociskiem pochodnym IRIS-T."
+    }
+  },
+  {
+    "id": "nasams",
+    "name": "NASAMS",
+    "manufacturer": "Kongsberg / RTX (Raytheon)",
+    "originCountry": "Norway / USA",
+    "type": "medium_range",
+    "radarName": "AN/MPQ-64F1 Sentinel",
+    "detectionRangeKm": 120,
+    "engagementRangeKm": 50,
+    "engagementAltitudeMaxM": 15000,
+    "interceptors": "AIM-120 AMRAAM, AMRAAM-ER, AIM-9X",
+    "mobile": true,
+    "inServiceYear": 1994,
+    "inService": true,
+    "rwrCode": "NS",
+    "media": {
+      "heroImage": "images/nasams.webp",
+      "silhouetteSide": "silhouettes/nasams-side.svg"
+    },
+    "summary": {
+      "en": "Networked medium-range system that launches air-to-air missiles from ground launchers.",
+      "uk": "Мережевий ЗРК середньої дальності, що запускає ракети «повітря-повітря» з наземних пускових установок.",
+      "pl": "Sieciocentryczny system średniego zasięgu odpalający pociski powietrze-powietrze z wyrzutni naziemnych."
+    }
+  },
+  {
+    "id": "samp-t",
+    "name": "SAMP/T",
+    "manufacturer": "Eurosam",
+    "originCountry": "France / Italy",
+    "type": "long_range",
+    "radarName": "Arabel",
+    "detectionRangeKm": 100,
+    "engagementRangeKm": 120,
+    "engagementAltitudeMaxM": 20000,
+    "interceptors": "Aster 30",
+    "mobile": true,
+    "inServiceYear": 2011,
+    "inService": true,
+    "rwrCode": "SM",
+    "media": {
+      "heroImage": "images/samp-t.webp",
+      "silhouetteSide": "silhouettes/samp-t-side.svg"
+    },
+    "summary": {
+      "en": "Franco-Italian long-range system with Aster 30 missiles, capable against aircraft and short-range ballistic missiles.",
+      "uk": "Франко-італійський ЗРК великої дальності з ракетами Aster 30, здатний уражати літаки та балістичні ракети малої дальності.",
+      "pl": "Francusko-włoski system dalekiego zasięgu z pociskami Aster 30, zdolny zwalczać samoloty i pociski balistyczne krótkiego zasięgu."
+    }
+  },
+  {
+    "id": "s-400",
+    "name": "S-400 Triumf",
+    "natoCode": "SA-21 Growler",
+    "manufacturer": "Almaz-Antey",
+    "originCountry": "Russia",
+    "type": "long_range",
+    "radarName": "91N6E (Big Bird)",
+    "detectionRangeKm": 600,
+    "engagementRangeKm": 400,
+    "engagementAltitudeMaxM": 30000,
+    "interceptors": "48N6, 40N6, 9M96",
+    "mobile": true,
+    "inServiceYear": 2007,
+    "inService": true,
+    "rwrCode": "S4",
+    "media": {
+      "heroImage": "images/s-400.webp",
+      "silhouetteSide": "silhouettes/s-400-side.svg"
+    },
+    "summary": {
+      "en": "Long-range system combining several missile types; the 400 km figure applies to the 40N6 missile.",
+      "uk": "ЗРК великої дальності з кількома типами ракет; дальність 400 км стосується ракети 40Н6.",
+      "pl": "System dalekiego zasięgu z kilkoma typami pocisków; zasięg 400 km dotyczy pocisku 40N6."
+    }
+  },
+  {
+    "id": "buk-m3",
+    "name": "Buk-M3",
+    "natoCode": "SA-27 Gollum",
+    "manufacturer": "Almaz-Antey",
+    "originCountry": "Russia",
+    "type": "medium_range",
+    "radarName": "9S18M1-3 / 9S36M",
+    "detectionRangeKm": 120,
+    "engagementRangeKm": 70,
+    "engagementAltitudeMaxM": 25000,
+    "interceptors": "9M317M",
+    "mobile": true,
+    "inServiceYear": 2016,
+    "inService": true,
+    "rwrCode": "BK",
+    "media": {
+      "heroImage": "images/buk-m3.webp",
+      "silhouetteSide": "silhouettes/buk-m3-side.svg"
+    },
+    "summary": {
+      "en": "Tracked medium-range system whose launchers carry their own fire-control radar.",
+      "uk": "Гусеничний ЗРК середньої дальності, пускові установки якого мають власну РЛС керування вогнем.",
+      "pl": "Gąsienicowy system średniego zasięgu, którego wyrzutnie mają własny radar kierowania ogniem."
+    }
+  },
+  {
+    "id": "pantsir-s1",
+    "name": "Pantsir-S1",
+    "natoCode": "SA-22 Greyhound",
+    "manufacturer": "KBP",
+    "originCountry": "Russia",
+    "type": "short_range",
+    "radarName": "1RS1-1E / 1RS2-1E",
+    "detectionRangeKm": 36,
+    "engagementRangeKm": 20,
+    "engagementAltitudeMaxM": 15000,
+    "interceptors": "57E6 missiles + 2A38M 30 mm guns",
+    "mobile": true,
+    "inServiceYear": 2012,
+    "inService": true,
+    "rwrCode": "PS",
+    "media": {
+      "heroImage": "images/pantsir-s1.webp",
+      "silhouetteSide": "silhouettes/pantsir-s1-side.svg"
+    },
+    "summary": {
+      "en": "Combined gun-missile short-range system for point defence of high-value assets.",
+      "uk": "Зенітний ракетно-гарматний комплекс малої дальності для об’єктової ППО.",
+      "pl": "Rakietowo-artyleryjski zestaw krótkiego zasięgu do obrony punktowej ważnych obiektów."
+    }
+  },
+  {
+    "id": "gepard",
+    "name": "Gepard",
+    "manufacturer": "Krauss-Maffei",
+    "originCountry": "Germany",
+    "type": "spaag",
+    "radarName": "S-band search + Ku-band tracking",
+    "detectionRangeKm": 15,
+    "engagementRangeKm": 5.5,
+    "engagementAltitudeMaxM": 3000,
+    "interceptors": "2 × 35 mm Oerlikon autocannons",
+    "mobile": true,
+    "inServiceYear": 1976,
+    "inService": true,
+    "rwrCode": "GP",
+    "media": {
+      "heroImage": "images/gepard.webp",
+      "silhouetteSide": "silhouettes/gepard-side.svg"
+    },
+    "summary": {
+      "en": "Self-propelled anti-aircraft gun with twin 35 mm cannons, effective against low-flying drones and helicopters.",
+      "uk": "Самохідна зенітна установка зі спареними 35-мм гарматами, ефективна проти низьколітних дронів і гелікоптерів.",
+      "pl": "Samobieżne działo przeciwlotnicze z podwójnymi armatami 35 mm, skuteczne przeciw nisko lecącym dronom i śmigłowcom."
+    }
+  }
+]
