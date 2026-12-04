@@ -3,17 +3,11 @@ import { ActivityIndicator, Modal, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { HudButton, HudCard, HudText } from '@/components/ui';
+import { useT } from '@/i18n';
 import { buyPackage, getProPackages, restorePurchases, type ProPackage } from '@/monetization/purchases';
 import { useRewarded } from '@/monetization/useRewarded';
 import { useMonetization } from '@/store/useMonetization';
 import { HUD } from '@/theme/hud';
-
-const BENEFITS = [
-  'No ads',
-  'Unlimited duel comparisons',
-  'All trainer modes',
-  'Share cards without watermark',
-];
 
 export interface PaywallProps {
   visible: boolean;
@@ -25,6 +19,7 @@ export interface PaywallProps {
 }
 
 export function PaywallModal({ visible, onClose: close, reason, reward }: PaywallProps) {
+  const t = useT();
   const purchasesReady = useMonetization((s) => s.purchasesReady);
   const setPro = useMonetization((s) => s.setPro);
   const devPro = useMonetization((s) => s.devPro);
@@ -59,7 +54,7 @@ export function PaywallModal({ visible, onClose: close, reason, reward }: Paywal
         onClose();
       } else setMessage(failText);
     } catch {
-      setMessage('Store error. Please try again later.');
+      setMessage(t.paywall.storeError);
     } finally {
       setBusy(false);
     }
@@ -75,7 +70,7 @@ export function PaywallModal({ visible, onClose: close, reason, reward }: Paywal
             </HudText>
 
             <HudCard title="AeroForce Pro">
-              {BENEFITS.map((b) => (
+              {t.paywall.benefits.map((b) => (
                 <HudText key={b}>▸ {b}</HudText>
               ))}
             </HudCard>
@@ -84,26 +79,26 @@ export function PaywallModal({ visible, onClose: close, reason, reward }: Paywal
               packages === null ? (
                 <ActivityIndicator color={HUD.primary} />
               ) : packages.length === 0 ? (
-                <HudText variant="caption">No products are available right now.</HudText>
+                <HudText variant="caption">{t.paywall.noProducts}</HudText>
               ) : (
                 packages.map((p) => (
                   <HudButton
                     key={p.id}
                     disabled={busy}
-                    label={`${p.kind === 'lifetime' ? 'Lifetime' : p.kind === 'monthly' ? 'Monthly' : p.title} · ${p.price}`}
-                    onPress={() => run(() => buyPackage(p), 'Purchase not completed.')}
+                    label={`${p.kind === 'lifetime' ? t.paywall.lifetime : p.kind === 'monthly' ? t.paywall.monthly : p.title} · ${p.price}`}
+                    onPress={() => run(() => buyPackage(p), t.paywall.notCompleted)}
                   />
                 ))
               )
             ) : (
-              <HudText variant="caption">Purchases are not configured in this build.</HudText>
+              <HudText variant="caption">{t.paywall.notConfigured}</HudText>
             )}
 
             {reward && (
               <HudButton
                 variant="ghost"
                 disabled={!rewarded.available || busy}
-                label={rewarded.available ? `Watch an ad: ${reward.label}` : rewarded.loading ? 'Loading ad…' : 'No ad available'}
+                label={rewarded.available ? t.paywall.watchAd(reward.label) : rewarded.loading ? t.paywall.loadingAd : t.paywall.noAd}
                 onPress={rewarded.show}
               />
             )}
@@ -112,8 +107,8 @@ export function PaywallModal({ visible, onClose: close, reason, reward }: Paywal
               <HudButton
                 variant="ghost"
                 disabled={busy}
-                label="Restore purchases"
-                onPress={() => run(restorePurchases, 'No previous Pro purchase found.')}
+                label={t.paywall.restore}
+                onPress={() => run(restorePurchases, t.paywall.noPrevious)}
               />
             )}
 
@@ -129,7 +124,7 @@ export function PaywallModal({ visible, onClose: close, reason, reward }: Paywal
             )}
 
             {message && <HudText className="text-hud-amber">{message}</HudText>}
-            <HudButton variant="ghost" label="Not now" onPress={onClose} />
+            <HudButton variant="ghost" label={t.paywall.notNow} onPress={onClose} />
           </ScrollView>
         </SafeAreaView>
       </View>

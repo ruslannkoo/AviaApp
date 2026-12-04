@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
-import { DISCLAIMER_TEXT } from '@/components/DisclaimerModal';
 import { PaywallModal } from '@/components/monetization/PaywallModal';
 import { HudButton, HudCard, HudScreen, HudText, Segmented } from '@/components/ui';
 import type { Lang } from '@/data/schema';
+import { useT } from '@/i18n';
 import { privacyOptionsRequired, showPrivacyOptions } from '@/monetization/ads';
 import { useAppStore } from '@/store/useAppStore';
 import { selectIsPro, useMonetization } from '@/store/useMonetization';
@@ -11,6 +11,7 @@ import type { UnitSystem } from '@/utils/units';
 
 export default function SettingsScreen() {
   const { units, setUnits, lang, setLang } = useAppStore();
+  const t = useT();
   const isPro = useMonetization(selectIsPro);
   const adsReady = useMonetization((s) => s.adsReady);
   const [paywall, setPaywall] = useState(false);
@@ -22,28 +23,14 @@ export default function SettingsScreen() {
 
   return (
     <HudScreen>
-      <HudCard title="AeroForce Pro" tone={isPro ? 'primary' : 'amber'} meta={isPro ? 'ACTIVE' : 'FREE'}>
-        <HudText>
-          {isPro
-            ? 'Thank you! Ads are off and every feature is unlocked.'
-            : 'Remove ads, unlimited comparisons, all trainer modes and clean share cards.'}
-        </HudText>
-        {!isPro && <HudButton label="Go Pro" className="mt-3" onPress={() => setPaywall(true)} />}
+      <HudCard
+        title="AeroForce Pro"
+        tone={isPro ? 'primary' : 'amber'}
+        meta={isPro ? t.settings.proActive : t.settings.proFree}>
+        <HudText>{isPro ? t.settings.proThanks : t.settings.proPitch}</HudText>
+        {!isPro && <HudButton label={t.settings.goPro} className="mt-3" onPress={() => setPaywall(true)} />}
       </HudCard>
-      <HudCard title="Units">
-        <Segmented<UnitSystem>
-          options={[
-            { value: 'metric', label: 'Metric' },
-            { value: 'imperial', label: 'Imperial' },
-          ]}
-          value={units}
-          onChange={setUnits}
-        />
-        <HudText variant="caption" className="mt-2">
-          Metric: km, m, kg · Imperial: mi, ft, lb
-        </HudText>
-      </HudCard>
-      <HudCard title="Content language">
+      <HudCard title={t.settings.language}>
         <Segmented<Lang>
           options={[
             { value: 'en', label: 'English' },
@@ -54,18 +41,35 @@ export default function SettingsScreen() {
           onChange={setLang}
         />
         <HudText variant="caption" className="mt-2">
-          Applies to descriptions and service history. Interface translation comes later.
+          {t.settings.languageNote}
+        </HudText>
+      </HudCard>
+      <HudCard title={t.settings.units}>
+        <Segmented<UnitSystem>
+          options={[
+            { value: 'metric', label: t.common.metric },
+            { value: 'imperial', label: t.common.imperial },
+          ]}
+          value={units}
+          onChange={setUnits}
+        />
+        <HudText variant="caption" className="mt-2">
+          {t.settings.unitsNote}
         </HudText>
       </HudCard>
       {privacyNeeded && (
-        <HudCard title="Privacy">
-          <HudButton label="Ad privacy choices" variant="ghost" onPress={() => showPrivacyOptions().catch(() => {})} />
+        <HudCard title={t.settings.privacy}>
+          <HudButton
+            label={t.settings.adPrivacy}
+            variant="ghost"
+            onPress={() => showPrivacyOptions().catch(() => {})}
+          />
         </HudCard>
       )}
-      <HudCard title="About the data" tone="amber">
-        <HudText>{DISCLAIMER_TEXT}</HudText>
+      <HudCard title={t.settings.aboutData} tone="amber">
+        <HudText>{t.disclaimer.text}</HudText>
       </HudCard>
-      <PaywallModal visible={paywall} onClose={() => setPaywall(false)} reason="Upgrade to Pro" />
+      <PaywallModal visible={paywall} onClose={() => setPaywall(false)} reason={t.settings.upgrade} />
     </HudScreen>
   );
 }

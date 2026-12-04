@@ -13,7 +13,7 @@ AeroForce DB is an offline reference to modern military aviation, built from ope
 • Interactive loadouts with mission presets (CAP, SEAD, strike)
 • Duel analyzer: compare two aircraft, estimate who detects whom first, and share the result
 • Trainer: identify aircraft from intel cards and threats from RWR symbols and tones
-• Works fully offline · English, Ukrainian and Polish descriptions
+• Works fully offline · in English, Ukrainian and Polish
 
 Educational reference. All figures are approximate public data; no classified information.
 Pro (one-time or monthly): no ads, unlimited comparisons, all trainer modes, clean share cards.
@@ -29,9 +29,10 @@ AeroForce DB — офлайн-довідник сучасної військов
 • Інтерактивні підвіски з пресетами місій (CAP, SEAD, удар)
 • Аналізатор дуелей: хто кого виявить першим — і картка для шерингу
 • Тренажер: розпізнавання бортів за розвідданими та загроз за символами й сигналами СПО
-• Повністю офлайн · описи англійською, українською та польською
+• Повністю офлайн · українською, англійською та польською
 
 Освітній довідник. Усі дані приблизні та публічні; жодної секретної інформації.
+Pro (разова покупка або щомісяця): без реклами, необмежені порівняння, усі режими тренажера, картки без водяного знака.
 
 ## Polski
 **Tytuł:** AeroForce DB: lotnictwo wojskowe
@@ -44,6 +45,7 @@ AeroForce DB to offline'owe kompendium współczesnego lotnictwa wojskowego opar
 • Interaktywne podwieszenia z presetami misji (CAP, SEAD, uderzenie)
 • Analizator pojedynków: kto pierwszy wykryje przeciwnika — z kartą do udostępnienia
 • Trener: rozpoznawanie samolotów po danych wywiadowczych i zagrożeń po symbolach RWR
-• Działa w pełni offline · opisy po angielsku, ukraińsku i polsku
+• Działa w pełni offline · po polsku, angielsku i ukraińsku
 
-Kompendium edukacyjne. Wszystkie dane są przybliżone i publiczne.
+Kompendium edukacyjne. Wszystkie dane są przybliżone i publiczne; brak informacji niejawnych.
+Pro (jednorazowo lub co miesiąc): bez reklam, nielimitowane porównania, wszystkie tryby trenera, karty bez znaku wodnego.

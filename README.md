@@ -25,7 +25,8 @@ npx expo install <pkg>  # always use this to add packages (SDK-compatible versio
 - `src/components/ui/` — HUD primitives (`HudText`, `HudButton`, `HudBadge`, `HudScreen`)
 - `src/components/tactical/` — MFD/HUD widgets (`HudCard`, `RadarChart`, `DetectionBar`, `LoadoutMap`)
 - `src/data/` — `schema.ts` (types), bundled JSON datasets, `index.ts` (typed accessors), `ratings.ts`, `validate.ts`
-- `src/store/` — Zustand stores (`useAppStore`: units, content language, persisted; `useCompareStore`: duel pair)
+- `src/store/` — Zustand stores (`useAppStore`: units, language, persisted; `useCompareStore`: duel pair)
+- `src/i18n/` — interface strings: `en.ts` defines the keys, `uk.ts` / `pl.ts` must match (checked by `npm test`); `useT()` returns the current language. First launch picks the device language when supported
 - `src/utils/` — units, search, loadout and duel maths (`physicsCalc.ts`); dependency-free, unit-tested
 - `src/monetization/` — AdMob (UMP consent, banner, rewarded) and RevenueCat; `*.web.ts` stubs keep the web preview working
 - `src/trainer/`, `app/quiz/[mode].tsx` — trainer modes and quiz rounds

@@ -10,7 +10,7 @@ import { DetectionBar } from '@/components/tactical/DetectionBar';
 import { RadarChart } from '@/components/tactical/RadarChart';
 import { HudButton, HudCard, HudScreen, HudText } from '@/components/ui';
 import { getAircraft, getWeapon, type Aircraft } from '@/data';
-import { categoryLabel } from '@/data/labels';
+import { useT, type Strings } from '@/i18n';
 import { useAppStore } from '@/store/useAppStore';
 import { useCompareStore } from '@/store/useCompareStore';
 import { selectIsPro, useMonetization } from '@/store/useMonetization';
@@ -34,6 +34,7 @@ const DEMO_PAIR = pairKey('f-16v', 'mig-29');
 
 export default function CompareScreen() {
   const units = useAppStore((s) => s.units);
+  const t = useT();
   const { a: idA, b: idB, setA, setB, swap } = useCompareStore();
   const [picking, setPicking] = useState<'a' | 'b' | null>(null);
   const [sharing, setSharing] = useState(false);
@@ -59,7 +60,7 @@ export default function CompareScreen() {
   if (!a || !b) return null;
 
   const duel = analyzeDuel(a, b, getWeapon);
-  const lines = verdictLines(a, b, duel, units);
+  const lines = verdictLines(a, b, duel, units, t);
 
   const onShare = async () => {
     setSharing(true);
@@ -80,26 +81,26 @@ export default function CompareScreen() {
   return (
     <HudScreen>
       <View className="flex-row items-stretch gap-2">
-        <Slot side="A" color={COLOR_A} aircraft={a} onPress={() => setPicking('a')} />
+        <Slot side="A" color={COLOR_A} aircraft={a} t={t} onPress={() => setPicking('a')} />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Swap aircraft"
+          accessibilityLabel={t.compare.swap}
           onPress={swap}
           className="justify-center border border-hud-border px-2 active:bg-hud-panelAlt">
           <Text className="font-mono text-hud-muted">⇄</Text>
         </Pressable>
-        <Slot side="B" color={COLOR_B} aircraft={b} onPress={() => setPicking('b')} />
+        <Slot side="B" color={COLOR_B} aircraft={b} t={t} onPress={() => setPicking('b')} />
       </View>
 
       {!isPro && (
         <HudText variant="caption">
-          {key === DEMO_PAIR ? 'Demo pair · free' : `Free comparisons left today: ${left}`}
+          {key === DEMO_PAIR ? t.compare.demoPair : t.compare.freeLeft(left)}
         </HudText>
       )}
 
       {allowed ? (
         <>
-      <HudCard title="Performance overlay" meta="1–100">
+      <HudCard title={t.compare.performanceOverlay} meta="1–100">
         <View className="items-center">
           <RadarChart
             series={[
@@ -110,7 +111,7 @@ export default function CompareScreen() {
         </View>
       </HudCard>
 
-      <HudCard title="Radar & first shot" tone="cyan" meta="ESTIMATE">
+      <HudCard title={t.compare.radarFirstShot} tone="cyan" meta={t.common.estimate}>
         <DetectionBar
           lanes={[
             {
@@ -135,40 +136,39 @@ export default function CompareScreen() {
           ))}
         </View>
         <HudText variant="caption" className="mt-3">
-          R = R(3 m²) × (RCS ÷ 3)^¼, using frontal RCS estimates. Ignores aspect, terrain, jamming, AWACS and datalinks —
-          a teaching model, not a combat prediction.
+          {t.compare.modelNote}
         </HudText>
       </HudCard>
 
-      <HudCard title="Head to head">
-        <CompareRow label="Max speed" a={a.specs.maxSpeedMach} b={b.specs.maxSpeedMach} fmt={formatMach} />
+      <HudCard title={t.compare.headToHead}>
+        <CompareRow label={t.common.maxSpeed} a={a.specs.maxSpeedMach} b={b.specs.maxSpeedMach} fmt={formatMach} />
         <CompareRow
-          label="Combat radius"
+          label={t.common.combatRadius}
           a={a.specs.combatRadiusKm}
           b={b.specs.combatRadiusKm}
           fmt={(v) => formatDistance(v, units)}
         />
         <CompareRow
-          label="Ceiling"
+          label={t.compare.ceiling}
           a={a.specs.serviceCeilingM}
           b={b.specs.serviceCeilingM}
           fmt={(v) => formatAltitude(v, units)}
         />
         <CompareRow
-          label="Thrust / weight"
+          label={t.common.thrustWeight}
           a={a.specs.thrustToWeight}
           b={b.specs.thrustToWeight}
-          fmt={(v) => (v ? v.toFixed(2) : 'n/a')}
+          fmt={(v) => (v ? v.toFixed(2) : t.common.na)}
         />
-        <CompareRow label="Max payload" a={a.maxPayloadKg} b={b.maxPayloadKg} fmt={(v) => formatMass(v, units)} />
+        <CompareRow label={t.common.maxPayload} a={a.maxPayloadKg} b={b.maxPayloadKg} fmt={(v) => formatMass(v, units)} />
         <CompareRow
-          label="Radar vs 3 m²"
+          label={t.compare.radarVs3}
           a={a.sensors.detectionRangeVs3m2Km}
           b={b.sensors.detectionRangeVs3m2Km}
-          fmt={(v) => (v ? `~${formatDistance(v, units)}` : 'n/a')}
+          fmt={(v) => (v ? `~${formatDistance(v, units)}` : t.common.na)}
         />
         <CompareRow
-          label="RCS (lower = better)"
+          label={t.compare.rcsLowerBetter}
           a={a.sensors.rcsSquareMeters}
           b={b.sensors.rcsSquareMeters}
           fmt={(v) => `~${formatRcs(v)}`}
@@ -176,31 +176,31 @@ export default function CompareScreen() {
         />
       </HudCard>
 
-      <HudCard title="Share card">
+      <HudCard title={t.compare.shareCard}>
         <View className="items-center">
           <ShareCard ref={cardRef} a={a} b={b} colorA={COLOR_A} colorB={COLOR_B} lines={lines} watermark={!isPro} />
         </View>
-        <HudButton label={sharing ? 'Preparing…' : 'Share'} disabled={sharing} onPress={onShare} className="mt-3" />
+        <HudButton label={sharing ? t.compare.preparing : t.compare.share} disabled={sharing} onPress={onShare} className="mt-3" />
       </HudCard>
 
         </>
       ) : (
-        <HudCard title="Daily limit reached" tone="amber">
-          <HudText>Free accounts can analyse 2 new pairs per day. Pairs you already opened today stay available.</HudText>
-          <HudButton label="Unlock more" className="mt-3" onPress={() => setPaywall(true)} />
+        <HudCard title={t.compare.limitTitle} tone="amber">
+          <HudText>{t.compare.limitText}</HudText>
+          <HudButton label={t.compare.unlockMore} className="mt-3" onPress={() => setPaywall(true)} />
         </HudCard>
       )}
 
       <PaywallModal
         visible={paywall}
         onClose={() => setPaywall(false)}
-        reason="Unlimited duel comparisons"
-        reward={{ label: '+2 comparisons today', onEarned: rewardCompares }}
+        reason={t.compare.paywallReason}
+        reward={{ label: t.compare.rewardLabel, onEarned: rewardCompares }}
       />
 
       <AircraftPicker
         visible={picking !== null}
-        title={picking === 'a' ? 'Select aircraft A' : 'Select aircraft B'}
+        title={picking === 'a' ? t.compare.selectA : t.compare.selectB}
         selectedId={picking === 'a' ? idA : idB}
         onClose={() => setPicking(null)}
         onPick={(id) => {
@@ -223,28 +223,30 @@ function Slot({
   side,
   color,
   aircraft,
+  t,
   onPress,
 }: {
   side: string;
   color: string;
   aircraft: Aircraft;
+  t: Strings;
   onPress: () => void;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Aircraft ${side}: ${aircraft.name}. Change`}
+      accessibilityLabel={t.compare.slotLabel(side, aircraft.name)}
       onPress={onPress}
       className="flex-1 border bg-hud-panel p-3 active:bg-hud-panelAlt"
       style={{ borderColor: color }}>
       <Text className="font-mono text-[10px] uppercase tracking-widest" style={{ color }}>
-        {side} · change
+        {t.compare.slotChange(side)}
       </Text>
       <Text numberOfLines={2} className="mt-1 font-mono text-sm text-hud-text">
         {aircraft.name}
       </Text>
       <Text numberOfLines={1} className="mt-0.5 text-[11px] text-hud-muted">
-        {categoryLabel[aircraft.category]}
+        {t.category[aircraft.category]}
       </Text>
     </Pressable>
   );
@@ -282,23 +284,23 @@ function CompareRow({
   );
 }
 
-function verdictLines(a: Aircraft, b: Aircraft, d: DuelResult, units: UnitSystem): string[] {
+function verdictLines(a: Aircraft, b: Aircraft, d: DuelResult, units: UnitSystem, t: Strings): string[] {
   const km = (v: number) => formatDistance(Math.round(v), units);
   const name = (s: 'a' | 'b') => (s === 'a' ? a.name : b.name);
   const out: string[] = [];
 
-  if (d.firstLook === 'none') out.push('First look: neither side has an air-to-air radar.');
-  else if (d.firstLook === 'tie') out.push('First look: even — both radars see the other at a similar range.');
+  if (d.firstLook === 'none') out.push(t.compare.lookNone);
+  else if (d.firstLook === 'tie') out.push(t.compare.lookTie);
   else {
     const margin = Math.abs(d.a.detectsAtKm - d.b.detectsAtKm);
-    out.push(`First look: ${name(d.firstLook)}, about ${km(margin)} earlier.`);
+    out.push(t.compare.lookWinner(name(d.firstLook), km(margin)));
   }
 
-  if (d.firstShot === 'none') out.push('First shot: neither side carries a listed air-to-air missile.');
-  else if (d.firstShot === 'tie') out.push('First shot: even.');
+  if (d.firstShot === 'none') out.push(t.compare.shotNone);
+  else if (d.firstShot === 'tie') out.push(t.compare.shotTie);
   else {
     const s = d[d.firstShot];
-    out.push(`First shot: ${name(d.firstShot)} with ${s.missile?.name ?? 'missile'} at ~${km(s.firstShotKm)}.`);
+    out.push(t.compare.shotWinner(name(d.firstShot), s.missile?.name ?? t.compare.missile, km(s.firstShotKm)));
   }
   return out;
 }

@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 import Svg, { G, Polygon, Rect, Text as SvgText } from 'react-native-svg';
 
 import { weaponTypeShort } from '@/data/labels';
+import { useT } from '@/i18n';
 import type { Weapon, WeaponType } from '@/data/schema';
 import { HUD } from '@/theme/hud';
 
@@ -33,6 +34,7 @@ export function LoadoutMap({
   selected?: number;
   onSelect?: (pylon: number) => void;
 }) {
+  const t = useT();
   const span = W - 40;
   const xOf = (n: number) => (hardpoints === 1 ? W / 2 : 20 + ((n - 1) * span) / (hardpoints - 1));
   const pitch = hardpoints > 1 ? span / (hardpoints - 1) : 24;
@@ -103,7 +105,7 @@ export function LoadoutMap({
             <Pressable
               key={n}
               accessibilityRole="button"
-              accessibilityLabel={`Pylon ${n}: ${weapon ? weapon.name : 'empty'}`}
+              accessibilityLabel={t.loadoutMap.pylon(n, weapon?.name)}
               accessibilityState={{ selected: selected === n }}
               onPress={() => onSelect(n)}
               style={{

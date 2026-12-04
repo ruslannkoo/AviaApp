@@ -6,8 +6,8 @@ import { Pressable, Text, View } from 'react-native';
 import { RwrScope } from '@/components/trainer/RwrScope';
 import { HudButton, HudCard, HudScreen, HudText, StatRow } from '@/components/ui';
 import { aircraft, getAircraft, getAirDefense, rwrSignatures, type Aircraft, type RwrSignature } from '@/data';
-import { categoryLabel, generationLabel } from '@/data/labels';
 import { rwrAudio } from '@/data/rwrAudio';
+import { useT, type Strings } from '@/i18n';
 import { useAppStore } from '@/store/useAppStore';
 import { selectTrainerUnlocked, useMonetization } from '@/store/useMonetization';
 import { useTrainerStore } from '@/store/useTrainerStore';
@@ -40,23 +40,25 @@ export default function QuizScreen() {
   const { mode: modeParam } = useLocalSearchParams<{ mode: string }>();
   const mode = TRAINER_MODES.find((m) => m.id === modeParam);
   const unlocked = useMonetization(selectTrainerUnlocked);
+  const t = useT();
 
   if (!mode || mode.tier === 'pending' || (mode.tier === 'premium' && !unlocked)) {
     return (
       <HudScreen>
-        <Stack.Screen options={{ title: 'TRAINER' }} />
-        <HudCard title="Mode unavailable" tone="amber">
-          <HudText>{mode?.pendingNote ?? 'This mode is locked. Unlock it from the Trainer tab.'}</HudText>
-          <HudButton label="Back" variant="ghost" className="mt-3" onPress={() => router.back()} />
+        <Stack.Screen options={{ title: t.tabs.trainer }} />
+        <HudCard title={t.trainer.unavailable} tone="amber">
+          <HudText>{mode?.tier === 'pending' ? (t.trainer.modes[mode.id] as { pendingNote?: string }).pendingNote : t.trainer.lockedText}</HudText>
+          <HudButton label={t.common.back} variant="ghost" className="mt-3" onPress={() => router.back()} />
         </HudCard>
       </HudScreen>
     );
   }
-  return <Round mode={mode.id} title={mode.title} />;
+  return <Round mode={mode.id} title={t.trainer.modes[mode.id].title} />;
 }
 
 function Round({ mode, title }: { mode: TrainerModeId; title: string }) {
   const units = useAppStore((s) => s.units);
+  const t = useT();
   const recordScore = useTrainerStore((s) => s.recordScore);
   const [seed, setSeed] = useState(newSeed);
   const questions = useMemo(() => buildRound(mode, seed), [mode, seed]);
@@ -132,12 +134,12 @@ function Round({ mode, title }: { mode: TrainerModeId; title: string }) {
     return (
       <HudScreen>
         <Stack.Screen options={{ title: title.toUpperCase() }} />
-        <HudCard title="Debrief" tone={done.newBest ? 'primary' : 'cyan'} meta={done.newBest ? 'NEW BEST' : undefined}>
-          <StatRow label="Correct" value={`${correct} / ${questions.length}`} />
-          <StatRow label="Score" value={String(score)} />
+        <HudCard title={t.trainer.debrief} tone={done.newBest ? 'primary' : 'cyan'} meta={done.newBest ? t.trainer.newBest : undefined}>
+          <StatRow label={t.trainer.correct} value={`${correct} / ${questions.length}`} />
+          <StatRow label={t.trainer.score} value={String(score)} />
         </HudCard>
-        <HudButton label="Fly again" onPress={restart} />
-        <HudButton label="Back to trainer" variant="ghost" onPress={() => router.back()} />
+        <HudButton label={t.trainer.flyAgain} onPress={restart} />
+        <HudButton label={t.trainer.backToTrainer} variant="ghost" onPress={() => router.back()} />
       </HudScreen>
     );
   }
@@ -147,13 +149,13 @@ function Round({ mode, title }: { mode: TrainerModeId; title: string }) {
       <Stack.Screen options={{ title: title.toUpperCase() }} />
       <View className="flex-row items-center justify-between">
         <HudText variant="label">
-          Q {index + 1}/{questions.length}
+          {t.trainer.question(index + 1, questions.length)}
         </HudText>
         <HudText variant="value" className="text-sm">
-          {score} pts
+          {t.trainer.points(score)}
         </HudText>
       </View>
-      <View className="h-1.5 border border-hud-border" accessibilityLabel={`${left} seconds left`}>
+      <View className="h-1.5 border border-hud-border" accessibilityLabel={t.trainer.secondsLeft(left)}>
         <View
           className={left <= 5 ? 'h-full bg-hud-red' : 'h-full bg-hud-primary'}
           style={{ width: `${(left / SECONDS_PER_QUESTION) * 100}%` }}
@@ -161,14 +163,14 @@ function Round({ mode, title }: { mode: TrainerModeId; title: string }) {
       </View>
 
       {mode === 'rwr' && q.answer.sig ? (
-        <HudCard title="Contact" tone="red">
+        <HudCard title={t.trainer.contact} tone="red">
           <View className="items-center">
             <RwrScope code={q.answer.sig.code} role={q.answer.sig.role} bearingDeg={q.answer.bearing ?? 0} />
           </View>
-          <HudButton label="▶ Play tone" variant="ghost" className="mt-2" onPress={playTone} />
+          <HudButton label={t.trainer.playTone} variant="ghost" className="mt-2" onPress={playTone} />
         </HudCard>
       ) : q.answer.aircraft ? (
-        <IntelCard a={q.answer.aircraft} units={units} />
+        <IntelCard a={q.answer.aircraft} units={units} t={t} />
       ) : null}
 
       <View className="gap-2">
@@ -192,25 +194,25 @@ function Round({ mode, title }: { mode: TrainerModeId; title: string }) {
       {picked && (
         <View className="gap-2">
           <HudText className={picked === q.answer.id ? 'text-hud-primary' : 'text-hud-red'}>
-            {picked === q.answer.id ? 'Correct.' : picked === '__timeout__' ? `Time up — ${q.answer.label}.` : `Negative — ${q.answer.label}.`}
+            {picked === q.answer.id ? t.trainer.answerCorrect : picked === '__timeout__' ? t.trainer.answerTimeout(q.answer.label) : t.trainer.answerWrong(q.answer.label)}
           </HudText>
-          <HudButton label={index + 1 >= questions.length ? 'Debrief' : 'Next'} onPress={next} />
+          <HudButton label={index + 1 >= questions.length ? t.trainer.debrief : t.trainer.next} onPress={next} />
         </View>
       )}
     </HudScreen>
   );
 }
 
-function IntelCard({ a, units }: { a: Aircraft; units: 'metric' | 'imperial' }) {
+function IntelCard({ a, units, t }: { a: Aircraft; units: 'metric' | 'imperial'; t: Strings }) {
   return (
-    <HudCard title="Intel card" tone="cyan">
-      <StatRow label="Origin" value={a.originCountry} />
-      <StatRow label="Type" value={`${categoryLabel[a.category]}${a.generation === 'UAV' ? '' : ` · ${generationLabel(a.generation)}`}`} />
-      <StatRow label="First flight" value={String(a.firstFlight)} />
-      <StatRow label="Sensor" value={a.sensors.radarName} />
-      <StatRow label="Max speed" value={formatMach(a.specs.maxSpeedMach)} />
-      <StatRow label="Wingspan" value={formatLength(a.specs.wingspanM, units)} />
-      <StatRow label="Combat radius" value={formatDistance(a.specs.combatRadiusKm, units)} />
+    <HudCard title={t.trainer.intelCard} tone="cyan">
+      <StatRow label={t.common.origin} value={a.originCountry} />
+      <StatRow label={t.common.type} value={`${t.category[a.category]}${a.generation === 'UAV' ? '' : ` · ${t.generation(a.generation)}`}`} />
+      <StatRow label={t.common.firstFlight} value={String(a.firstFlight)} />
+      <StatRow label={t.trainer.sensor} value={a.sensors.radarName} />
+      <StatRow label={t.common.maxSpeed} value={formatMach(a.specs.maxSpeedMach)} />
+      <StatRow label={t.common.wingspan} value={formatLength(a.specs.wingspanM, units)} />
+      <StatRow label={t.common.combatRadius} value={formatDistance(a.specs.combatRadiusKm, units)} />
     </HudCard>
   );
 }

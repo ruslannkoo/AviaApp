@@ -3,6 +3,7 @@ import { Text, useWindowDimensions, View } from 'react-native';
 
 import { RadarChart } from '@/components/tactical/RadarChart';
 import type { Aircraft } from '@/data/schema';
+import { useT } from '@/i18n';
 import { HUD } from '@/theme/hud';
 
 export interface ShareCardProps {
@@ -21,6 +22,7 @@ export interface ShareCardProps {
  */
 export function ShareCard({ a, b, colorA, colorB, lines, watermark, ref }: ShareCardProps) {
   // Fit inside a padded HudCard on narrow phones; cap at 360 for a crisp share image.
+  const t = useT();
   const { width: screenW } = useWindowDimensions();
   const width = Math.min(360, screenW - 60);
   return (
@@ -29,13 +31,13 @@ export function ShareCard({ a, b, colorA, colorB, lines, watermark, ref }: Share
       collapsable={false}
       style={{ width, backgroundColor: HUD.bg, borderColor: HUD.border, borderWidth: 1, padding: 16 }}>
       <Text style={{ color: HUD.muted, fontFamily: 'SpaceMono', fontSize: 10, letterSpacing: 2 }}>
-        DUEL ANALYSIS · ESTIMATE
+        {t.compare.shareHeader}
       </Text>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
         <Text style={{ color: colorA, fontFamily: 'SpaceMono', fontSize: 15, flex: 1 }} numberOfLines={3}>
           {a.name}
         </Text>
-        <Text style={{ color: HUD.muted, fontFamily: 'SpaceMono', fontSize: 13, marginHorizontal: 8 }}>VS</Text>
+        <Text style={{ color: HUD.muted, fontFamily: 'SpaceMono', fontSize: 13, marginHorizontal: 8 }}>{t.compare.vs}</Text>
         <Text
           style={{ color: colorB, fontFamily: 'SpaceMono', fontSize: 15, flex: 1, textAlign: 'right' }}
           numberOfLines={3}>
@@ -59,7 +61,7 @@ export function ShareCard({ a, b, colorA, colorB, lines, watermark, ref }: Share
       {watermark && (
         <Text
           style={{ color: HUD.primaryDim, fontFamily: 'SpaceMono', fontSize: 10, marginTop: 10, textAlign: 'right' }}>
-          AEROFORCE DB · open-source estimates
+          {t.compare.watermark}
         </Text>
       )}
     </View>

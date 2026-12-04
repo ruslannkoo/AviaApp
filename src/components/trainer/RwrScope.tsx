@@ -1,6 +1,7 @@
 import Svg, { Circle, G, Line, Path, Text as SvgText } from 'react-native-svg';
 
 import type { EmitterRole } from '@/data/schema';
+import { useT } from '@/i18n';
 import { HUD } from '@/theme/hud';
 
 /** Ring by threat role: tracking radars plot closer to the centre (more lethal). */
@@ -18,6 +19,7 @@ export function RwrScope({
   bearingDeg: number;
   size?: number;
 }) {
+  const t = useT();
   const c = size / 2;
   const r = c - 8;
   const a = ((bearingDeg - 90) * Math.PI) / 180;
@@ -26,7 +28,7 @@ export function RwrScope({
   const color = role === 'airborne' ? HUD.amber : HUD.red;
 
   return (
-    <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} accessibilityLabel={`Warning scope contact ${code}`}>
+    <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} accessibilityLabel={t.trainer.scopeLabel(code)}>
       <Circle cx={c} cy={c} r={r} fill={HUD.panel} stroke={HUD.border} strokeWidth={2} />
       {[0.33, 0.66].map((k) => (
         <Circle key={k} cx={c} cy={c} r={r * k} fill="none" stroke={HUD.grid} strokeDasharray="3,4" />

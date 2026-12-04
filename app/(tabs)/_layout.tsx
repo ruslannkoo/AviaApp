@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 
+import { useT } from '@/i18n';
 import { HUD } from '@/theme/hud';
 
 type IconName = SymbolViewProps['name'];
@@ -10,6 +11,7 @@ function TabIcon({ name, color }: { name: IconName; color: SymbolViewProps['tint
 }
 
 export default function TabLayout() {
+  const t = useT();
   return (
     <Tabs
       screenOptions={{
@@ -25,7 +27,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'CATALOG',
+          title: t.tabs.catalog,
           tabBarIcon: ({ color }) => (
             <TabIcon name={{ ios: 'airplane', android: 'flight', web: 'flight' }} color={color} />
           ),
@@ -34,7 +36,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="compare"
         options={{
-          title: 'COMPARE',
+          title: t.tabs.compare,
           tabBarIcon: ({ color }) => (
             <TabIcon
               name={{ ios: 'arrow.left.arrow.right', android: 'compare_arrows', web: 'compare_arrows' }}
@@ -46,7 +48,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="trainer"
         options={{
-          title: 'TRAINER',
+          title: t.tabs.trainer,
           tabBarIcon: ({ color }) => (
             <TabIcon name={{ ios: 'scope', android: 'gps_fixed', web: 'gps_fixed' }} color={color} />
           ),
@@ -55,7 +57,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: 'SETTINGS',
+          title: t.tabs.settings,
           tabBarIcon: ({ color }) => (
             <TabIcon name={{ ios: 'gearshape', android: 'settings', web: 'settings' }} color={color} />
           ),

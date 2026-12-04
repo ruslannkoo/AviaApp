@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { HudText } from '@/components/ui';
+import { useT } from '@/i18n';
 
 export interface DetectionLane {
   label: string;
@@ -17,6 +18,7 @@ export interface DetectionLane {
  * tick for missile range, per side, on a shared axis.
  */
 export function DetectionBar({ lanes }: { lanes: DetectionLane[] }) {
+  const t = useT();
   const max = Math.max(1, ...lanes.flatMap((l) => [l.detectKm, l.missileKm ?? 0])) * 1.08;
   const pct = (km: number) => `${(km / max) * 100}%` as const;
 
@@ -29,7 +31,7 @@ export function DetectionBar({ lanes }: { lanes: DetectionLane[] }) {
               {l.label}
             </Text>
             <HudText variant="value" className="text-xs">
-              {l.detectKm > 0 ? `sees at ~${l.format(l.detectKm)}` : 'no A-A radar'}
+              {l.detectKm > 0 ? t.compare.sees(l.format(l.detectKm)) : t.compare.noRadar}
             </HudText>
           </View>
           <View className="h-4 justify-center border border-hud-border">
@@ -40,7 +42,7 @@ export function DetectionBar({ lanes }: { lanes: DetectionLane[] }) {
               <View
                 className="absolute -bottom-1 -top-1 w-0.5 bg-hud-text"
                 style={{ left: pct(l.missileKm) }}
-                accessibilityLabel={`missile range ${l.format(l.missileKm)}`}
+                accessibilityLabel={t.compare.missileRange(l.format(l.missileKm))}
               />
             ) : null}
           </View>
@@ -49,11 +51,11 @@ export function DetectionBar({ lanes }: { lanes: DetectionLane[] }) {
       <View className="flex-row items-center gap-3">
         <View className="flex-row items-center gap-1">
           <View className="h-2 w-4 bg-hud-muted" />
-          <HudText variant="caption">radar detection</HudText>
+          <HudText variant="caption">{t.compare.legendRadar}</HudText>
         </View>
         <View className="flex-row items-center gap-1">
           <View className="h-3 w-0.5 bg-hud-text" />
-          <HudText variant="caption">longest AAM range</HudText>
+          <HudText variant="caption">{t.compare.legendMissile}</HudText>
         </View>
       </View>
     </View>

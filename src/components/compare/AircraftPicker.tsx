@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { HudButton, HudText, SearchField } from '@/components/ui';
 import { aircraft } from '@/data';
-import { categoryLabel } from '@/data/labels';
+import { useT } from '@/i18n';
 import { filterAircraft } from '@/utils/search';
 
 /** Full-screen searchable aircraft list. */
@@ -21,6 +21,7 @@ export function AircraftPicker({
   onPick: (id: string) => void;
   onClose: () => void;
 }) {
+  const t = useT();
   const [query, setQuery] = useState('');
   const items = useMemo(() => filterAircraft(aircraft, query, 'all'), [query]);
 
@@ -32,9 +33,9 @@ export function AircraftPicker({
             <HudText variant="title" className="text-base">
               {title}
             </HudText>
-            <HudButton label="Close" variant="ghost" onPress={onClose} />
+            <HudButton label={t.common.close} variant="ghost" onPress={onClose} />
           </View>
-          <SearchField value={query} onChangeText={setQuery} placeholder="Search aircraft" />
+          <SearchField value={query} onChangeText={setQuery} placeholder={t.compare.pickerSearch} />
         </View>
         <FlatList
           data={items}
@@ -54,7 +55,7 @@ export function AircraftPicker({
                 className={`border px-3 py-2.5 ${active ? 'border-hud-primary bg-hud-primary/10' : 'border-hud-border bg-hud-panel'}`}>
                 <Text className="font-mono text-base text-hud-primary">{item.name}</Text>
                 <Text className="text-xs text-hud-muted">
-                  {categoryLabel[item.category]} · {item.originCountry}
+                  {t.category[item.category]} · {item.originCountry}
                 </Text>
               </Pressable>
             );

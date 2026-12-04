@@ -1,6 +1,6 @@
 # AeroForce DB — Privacy Policy
 
-_Last updated: [DATE]_
+_Last updated: 4 December 2026_
 
 AeroForce DB ("the app") is an offline educational reference about military aviation. This policy explains what
 data is processed when you use it.

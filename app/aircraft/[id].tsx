@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { LoadoutMap, loadoutTypeColor } from '@/components/tactical/LoadoutMap';
-import { RATING_AXIS_SHORT, RadarChart } from '@/components/tactical/RadarChart';
+import { RadarChart } from '@/components/tactical/RadarChart';
 import { Chips, HudBadge, HudButton, HudCard, HudScreen, HudText, Segmented, StatRow } from '@/components/ui';
 import { getAircraft, getWeapon, RATING_KEYS, weaponsFor, type Aircraft } from '@/data';
-import { categoryLabel, generationLabel, weaponTypeLabel } from '@/data/labels';
+import { missionName, useT } from '@/i18n';
 import { useAppStore } from '@/store/useAppStore';
 import { useCompareStore } from '@/store/useCompareStore';
 import { HUD } from '@/theme/hud';
@@ -30,13 +30,14 @@ export default function AircraftScreen() {
   const a = getAircraft(id);
   const [tab, setTab] = useState<Tab>('overview');
   const setCompareA = useCompareStore((s) => s.setA);
+  const t = useT();
 
   if (!a) {
     return (
       <HudScreen>
-        <Stack.Screen options={{ title: 'NO TRACK' }} />
-        <HudCard title="Unknown entry" tone="red">
-          <HudText>No aircraft with id “{id}”.</HudText>
+        <Stack.Screen options={{ title: t.common.noTrack }} />
+        <HudCard title={t.common.unknownEntry} tone="red">
+          <HudText>{t.aircraft.notFound(id)}</HudText>
         </HudCard>
       </HudScreen>
     );
@@ -53,15 +54,15 @@ export default function AircraftScreen() {
           {[a.natoCode && `NATO: ${a.natoCode}`, a.manufacturer, a.originCountry].filter(Boolean).join(' · ')}
         </HudText>
         <View className="mt-1 flex-row flex-wrap gap-1">
-          <HudBadge label={categoryLabel[a.category]} tone="muted" />
-          {a.generation !== 'UAV' && <HudBadge label={generationLabel(a.generation)} />}
+          <HudBadge label={t.category[a.category]} tone="muted" />
+          {a.generation !== 'UAV' && <HudBadge label={t.generation(a.generation)} />}
           {a.sensors.radarType !== 'None' && <HudBadge label={a.sensors.radarType} tone="cyan" />}
-          {!a.inService && <HudBadge label="Retired" tone="amber" />}
+          {!a.inService && <HudBadge label={t.aircraft.retired} tone="amber" />}
         </View>
       </View>
 
       <HudButton
-        label="Compare in duel builder"
+        label={t.aircraft.compareInDuel}
         variant="ghost"
         onPress={() => {
           setCompareA(a.id);
@@ -71,9 +72,9 @@ export default function AircraftScreen() {
 
       <Segmented
         options={[
-          { value: 'overview', label: 'Overview' },
-          { value: 'specs', label: 'Specs' },
-          { value: 'loadout', label: 'Loadout' },
+          { value: 'overview', label: t.aircraft.tabs.overview },
+          { value: 'specs', label: t.aircraft.tabs.specs },
+          { value: 'loadout', label: t.aircraft.tabs.loadout },
         ]}
         value={tab}
         onChange={setTab}
@@ -88,12 +89,13 @@ export default function AircraftScreen() {
 
 function Overview({ a }: { a: Aircraft }) {
   const lang = useAppStore((s) => s.lang);
+  const t = useT();
   return (
     <>
-      <HudCard title="Summary">
+      <HudCard title={t.common.summary}>
         <HudText>{a.summary[lang]}</HudText>
       </HudCard>
-      <HudCard title="Performance profile" meta="1–100">
+      <HudCard title={t.aircraft.performanceProfile} meta="1–100">
         <View className="items-center">
           <RadarChart series={[{ ratings: a.ratings, color: HUD.primary, label: a.name }]} />
         </View>
@@ -101,7 +103,7 @@ function Overview({ a }: { a: Aircraft }) {
           {RATING_KEYS.map((k) => (
             <View key={k} className="w-1/2 flex-row justify-between pr-4">
               <HudText variant="label">
-                {RATING_AXIS_SHORT[k]} · {k}
+                {t.ratingShort[k]} · {t.ratingName[k]}
               </HudText>
               <HudText variant="value" className="text-sm">
                 {a.ratings[k]}
@@ -110,10 +112,10 @@ function Overview({ a }: { a: Aircraft }) {
           ))}
         </View>
         <HudText variant="caption" className="mt-2">
-          Speed, range, payload and stealth are derived from specs; agility and avionics are editorial estimates.
+          {t.aircraft.ratingsNote}
         </HudText>
       </HudCard>
-      <HudCard title="Service history">
+      <HudCard title={t.aircraft.serviceHistory}>
         <HudText>{a.combatHistory[lang]}</HudText>
       </HudCard>
     </>
@@ -123,54 +125,55 @@ function Overview({ a }: { a: Aircraft }) {
 function Specs({ a }: { a: Aircraft }) {
   const units = useAppStore((s) => s.units);
   const setUnits = useAppStore((s) => s.setUnits);
+  const t = useT();
   const s = a.specs;
   const u: UnitSystem = units;
-  const na = 'n/a';
+  const na = t.common.na;
 
   return (
     <>
       <Segmented
         options={[
-          { value: 'metric', label: 'Metric' },
-          { value: 'imperial', label: 'Imperial' },
+          { value: 'metric', label: t.common.metric },
+          { value: 'imperial', label: t.common.imperial },
         ]}
         value={units}
         onChange={setUnits}
       />
-      <HudCard title="General">
-        <StatRow label="Manufacturer" value={a.manufacturer} />
-        <StatRow label="Origin" value={a.originCountry} />
-        <StatRow label="First flight" value={String(a.firstFlight)} />
-        <StatRow label="Status" value={a.inService ? 'In service' : 'Retired'} />
-        <StatRow label="Crew" value={s.crew === 0 ? 'Uncrewed' : String(s.crew)} />
+      <HudCard title={t.aircraft.general}>
+        <StatRow label={t.aircraft.manufacturer} value={a.manufacturer} />
+        <StatRow label={t.common.origin} value={a.originCountry} />
+        <StatRow label={t.common.firstFlight} value={String(a.firstFlight)} />
+        <StatRow label={t.aircraft.status} value={a.inService ? t.aircraft.inService : t.aircraft.retired} />
+        <StatRow label={t.aircraft.crew} value={s.crew === 0 ? t.aircraft.uncrewed : String(s.crew)} />
       </HudCard>
-      <HudCard title="Dimensions & weights">
-        <StatRow label="Length" value={formatLength(s.lengthM, u)} />
-        <StatRow label="Wingspan" value={formatLength(s.wingspanM, u)} />
-        <StatRow label="Empty weight" value={formatMass(s.emptyWeightKg, u)} />
-        <StatRow label="Max take-off" value={formatMass(s.maxTakeoffWeightKg, u)} />
-        <StatRow label="Max payload" value={formatMass(a.maxPayloadKg, u)} />
+      <HudCard title={t.aircraft.dimensions}>
+        <StatRow label={t.common.length} value={formatLength(s.lengthM, u)} />
+        <StatRow label={t.common.wingspan} value={formatLength(s.wingspanM, u)} />
+        <StatRow label={t.aircraft.emptyWeight} value={formatMass(s.emptyWeightKg, u)} />
+        <StatRow label={t.aircraft.maxTakeoff} value={formatMass(s.maxTakeoffWeightKg, u)} />
+        <StatRow label={t.common.maxPayload} value={formatMass(a.maxPayloadKg, u)} />
       </HudCard>
-      <HudCard title="Performance">
-        <StatRow label="Max speed" value={`${formatMach(s.maxSpeedMach)} · ${formatSpeed(s.maxSpeedKmh, u)}`} />
-        <StatRow label={a.category === 'uav_kamikaze' ? 'Range (one-way)' : 'Combat radius'} value={formatDistance(s.combatRadiusKm, u)} />
-        <StatRow label="Ferry range" value={formatDistance(s.ferryRangeKm, u)} />
-        <StatRow label="Service ceiling" value={formatAltitude(s.serviceCeilingM, u)} />
-        <StatRow label="Thrust / weight" value={s.thrustToWeight ? s.thrustToWeight.toFixed(2) : na} />
-        <StatRow label="G limit" value={s.gLimit} />
+      <HudCard title={t.aircraft.performance}>
+        <StatRow label={t.common.maxSpeed} value={`${formatMach(s.maxSpeedMach)} · ${formatSpeed(s.maxSpeedKmh, u)}`} />
+        <StatRow label={a.category === 'uav_kamikaze' ? t.aircraft.rangeOneWay : t.common.combatRadius} value={formatDistance(s.combatRadiusKm, u)} />
+        <StatRow label={t.aircraft.ferryRange} value={formatDistance(s.ferryRangeKm, u)} />
+        <StatRow label={t.aircraft.serviceCeiling} value={formatAltitude(s.serviceCeilingM, u)} />
+        <StatRow label={t.common.thrustWeight} value={s.thrustToWeight ? s.thrustToWeight.toFixed(2) : na} />
+        <StatRow label={t.aircraft.gLimit} value={s.gLimit} />
       </HudCard>
-      <HudCard title="Sensors" tone="cyan">
-        <StatRow label="Radar" value={a.sensors.radarName} />
-        <StatRow label="Type" value={a.sensors.radarType} />
+      <HudCard title={t.aircraft.sensors} tone="cyan">
+        <StatRow label={t.common.radar} value={a.sensors.radarName} />
+        <StatRow label={t.common.type} value={a.sensors.radarType} />
         <StatRow
-          label="Detection vs 3 m²"
+          label={t.aircraft.detectionVs3}
           value={a.sensors.detectionRangeVs3m2Km ? `~${formatDistance(a.sensors.detectionRangeVs3m2Km, u)}` : na}
         />
-        <StatRow label="RCS (frontal)" value={`~${formatRcs(a.sensors.rcsSquareMeters)}`} />
-        <StatRow label="IRST" value={a.sensors.hasIrst ? 'Yes' : 'No'} />
-        <StatRow label="RWR symbol" value={a.sensors.rwrCode} />
+        <StatRow label={t.aircraft.rcsFrontal} value={`~${formatRcs(a.sensors.rcsSquareMeters)}`} />
+        <StatRow label={t.aircraft.irst} value={a.sensors.hasIrst ? t.common.yes : t.common.no} />
+        <StatRow label={t.common.rwrSymbol} value={a.sensors.rwrCode} />
         <HudText variant="caption" className="mt-2">
-          RCS and detection ranges are rounded public estimates, not official figures.
+          {t.aircraft.sensorsNote}
         </HudText>
       </HudCard>
     </>
@@ -179,6 +182,7 @@ function Specs({ a }: { a: Aircraft }) {
 
 function Loadout({ a }: { a: Aircraft }) {
   const units = useAppStore((s) => s.units);
+  const t = useT();
   const [presetIdx, setPresetIdx] = useState(0);
   const [pylon, setPylon] = useState<number | undefined>();
   const preset = a.presetLoadouts[presetIdx];
@@ -190,11 +194,8 @@ function Loadout({ a }: { a: Aircraft }) {
 
   if (a.hardpointsCount === 0) {
     return (
-      <HudCard title="Loadout" tone="amber">
-        <HudText>
-          No external hardpoints. Payload: {formatMass(a.maxPayloadKg, units)}
-          {a.category === 'uav_kamikaze' ? ' (integral warhead)' : ' (mission sensors)'}.
-        </HudText>
+      <HudCard title={t.aircraft.loadout} tone="amber">
+        <HudText>{t.aircraft.noHardpoints(formatMass(a.maxPayloadKg, units), a.category === 'uav_kamikaze')}</HudText>
       </HudCard>
     );
   }
@@ -203,7 +204,7 @@ function Loadout({ a }: { a: Aircraft }) {
     <>
       {a.presetLoadouts.length > 0 ? (
         <Chips
-          options={a.presetLoadouts.map((p, i) => ({ value: String(i), label: p.missionName }))}
+          options={a.presetLoadouts.map((p, i) => ({ value: String(i), label: missionName(t, p.missionName) }))}
           value={String(presetIdx)}
           onChange={(v) => {
             setPresetIdx(Number(v));
@@ -212,7 +213,7 @@ function Loadout({ a }: { a: Aircraft }) {
         />
       ) : null}
 
-      <HudCard title={preset ? preset.missionName : 'Hardpoints'} meta={`${a.hardpointsCount} PYLONS`}>
+      <HudCard title={preset ? missionName(t, preset.missionName) : t.aircraft.hardpoints} meta={t.aircraft.pylonsMeta(a.hardpointsCount)}>
         <LoadoutMap
           hardpoints={a.hardpointsCount}
           pylons={pylons}
@@ -226,22 +227,22 @@ function Loadout({ a }: { a: Aircraft }) {
               <Link href={{ pathname: '/weapon/[id]', params: { id: selectedWeapon.id } }} asChild>
                 <Pressable accessibilityRole="link" className="flex-row items-center justify-between">
                   <HudText variant="value" className="text-sm">
-                    Pylon {pylon}: {selectedWeapon.name}
+                    {t.aircraft.pylonWith(pylon, selectedWeapon.name)}
                   </HudText>
                   <Text className="font-mono text-hud-muted">›</Text>
                 </Pressable>
               </Link>
             ) : (
-              <HudText variant="caption">Pylon {pylon}: empty</HudText>
+              <HudText variant="caption">{t.aircraft.pylonEmpty(pylon)}</HudText>
             )
           ) : (
-            <HudText variant="caption">Tap a pylon to inspect it.</HudText>
+            <HudText variant="caption">{t.aircraft.tapPylon}</HudText>
           )}
         </View>
 
         <View className="mt-2 gap-1">
           <View className="flex-row justify-between">
-            <HudText variant="label">Stores weight</HudText>
+            <HudText variant="label">{t.aircraft.storesWeight}</HudText>
             <HudText variant="value" className={`text-sm ${summary.overweight ? 'text-hud-red' : ''}`}>
               {formatMass(summary.totalKg, units)} / {formatMass(a.maxPayloadKg, units)}
             </HudText>
@@ -252,12 +253,12 @@ function Loadout({ a }: { a: Aircraft }) {
               style={{ width: `${pct}%` }}
             />
           </View>
-          <HudText variant="caption">Weapons only; excludes fuel tanks, pods and pylons.</HudText>
+          <HudText variant="caption">{t.aircraft.storesNote}</HudText>
         </View>
       </HudCard>
 
       {summary.counts.length > 0 && (
-        <HudCard title="Stores on this preset">
+        <HudCard title={t.aircraft.storesOnPreset}>
           {summary.counts.map(({ weaponId, count }) => {
             const w = getWeapon(weaponId);
             if (!w) return null;
@@ -278,15 +279,15 @@ function Loadout({ a }: { a: Aircraft }) {
         </HudCard>
       )}
 
-      <HudCard title="Compatible weapons in database" meta={groupDigits(compatible.length)}>
+      <HudCard title={t.aircraft.compatibleWeapons} meta={groupDigits(compatible.length)}>
         {compatible.length === 0 ? (
-          <HudText variant="caption">None of this aircraft’s weapons are in the database yet.</HudText>
+          <HudText variant="caption">{t.aircraft.noCompatible}</HudText>
         ) : (
           compatible.map((w) => (
             <Link key={w.id} href={{ pathname: '/weapon/[id]', params: { id: w.id } }} asChild>
               <Pressable accessibilityRole="link" className="flex-row items-center justify-between border-b border-hud-grid py-2">
                 <HudText>{w.name}</HudText>
-                <HudText variant="caption">{weaponTypeLabel[w.type]} ›</HudText>
+                <HudText variant="caption">{t.weaponType[w.type]} ›</HudText>
               </Pressable>
             </Link>
           ))

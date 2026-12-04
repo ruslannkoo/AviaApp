@@ -1,6 +1,7 @@
 import Svg, { Circle, G, Line, Polygon, Text as SvgText } from 'react-native-svg';
 
 import { RATING_KEYS, type Ratings } from '@/data/schema';
+import { useT } from '@/i18n';
 import { HUD } from '@/theme/hud';
 
 export interface RadarSeries {
@@ -9,17 +10,9 @@ export interface RadarSeries {
   label: string;
 }
 
-export const RATING_AXIS_SHORT: Record<keyof Ratings, string> = {
-  speed: 'SPD',
-  agility: 'AGI',
-  avionics: 'AVN',
-  stealth: 'STL',
-  payload: 'PLD',
-  range: 'RNG',
-};
-
 /** 6-axis rating chart. Supports overlaying several series (duel compare). */
 export function RadarChart({ series, size = 260 }: { series: RadarSeries[]; size?: number }) {
+  const t = useT();
   const c = size / 2;
   const r = c - 30;
   const angle = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / RATING_KEYS.length;
@@ -30,7 +23,7 @@ export function RadarChart({ series, size = 260 }: { series: RadarSeries[]; size
   const poly = (v: (i: number) => number) => RATING_KEYS.map((_, i) => pt(i, v(i)).join(',')).join(' ');
 
   const description = series
-    .map((s) => `${s.label}: ` + RATING_KEYS.map((k) => `${k} ${s.ratings[k]}`).join(', '))
+    .map((s) => `${s.label}: ` + RATING_KEYS.map((k) => `${t.ratingName[k]} ${s.ratings[k]}`).join(', '))
     .join('; ');
 
   return (
@@ -58,7 +51,7 @@ export function RadarChart({ series, size = 260 }: { series: RadarSeries[]; size
               fontSize={10}
               fontFamily="SpaceMono"
               textAnchor={anchor}>
-              {RATING_AXIS_SHORT[k]}
+              {t.ratingShort[k]}
             </SvgText>
           </G>
         );
